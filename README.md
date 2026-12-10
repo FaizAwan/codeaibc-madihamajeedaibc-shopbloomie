@@ -1,2 +1,5 @@
-# codeaibc-madihamajeedaibc-shopbloomie
-shopbloomie by madiha
+# shopbloomie
+
+Built by **madiha** with CodeAIBC Studio.
+
+Live website: https://codeaibc.commandercity.org/madihamajeedaibc/shopbloomie/
