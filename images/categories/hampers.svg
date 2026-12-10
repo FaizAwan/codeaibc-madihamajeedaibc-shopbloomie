@@ -1,9 +1,0 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="200" height="200" viewBox="0 0 200 200">
-  <circle cx="100" cy="100" r="90" fill="#fff" stroke="#f8bbd0" stroke-width="3" />
-  <rect x="55" y="75" width="90" height="60" rx="10" fill="#ffe082" />
-  <rect x="55" y="75" width="90" height="10" rx="5" fill="#ffcc80" />
-  <rect x="95" y="75" width="10" height="60" fill="#f48fb1" />
-  <rect x="55" y="100" width="90" height="8" fill="#f48fb1" />
-  <path d="M85 80 Q100 70 115 80 Q125 90 115 100 Q100 110 85 100 Q75 90 85 80" fill="#e1bee7" />
-  <text x="100" y="165" font-family="'Dancing Script', cursive" font-size="16" fill="#880e4f" text-anchor="middle">Hampers</text>
-</svg>

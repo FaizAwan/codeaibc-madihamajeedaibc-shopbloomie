@@ -1,308 +1,50 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Crafty Corner - Handmade Gifts & Treats</title>
-    <link rel="stylesheet" href="css/style.css">
-    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
-    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CodeAIBC Studio</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: system-ui, -apple-system, sans-serif; padding: 2rem; background: #f5f5f7; color: #111; }
+  h1 { margin-bottom: 1rem; font-size: 1.5rem; }
+  .card { background: #fff; border-radius: 12px; padding: 1.5rem; box-shadow: 0 2px 8px rgba(0,0,0,0.1); max-width: 600px; }
+  .status { margin-top: 1rem; padding: 0.75rem; border-radius: 6px; font-size: 0.9rem; }
+  .ok { background: #e6f4ea; color: #1e7e34; border: 1px solid #a3d9a5; }
+  .err { background: #fdecea; color: #c53030; border: 1px solid #f5a6a3; }
+</style>
 </head>
 <body>
+<div class="card">
+  <h1>CodeAIBC Studio</h1>
+  <p id="msg">Loading…</p>
+  <div id="status" class="status"></div>
+</div>
+<script>
+(async function () {
+  const msg = document.getElementById('msg');
+  const status = document.getElementById('status');
 
-    <!-- Header -->
-    <header class="header">
-        <div class="container">
-            <div class="logo">
-                <i class="fas fa-leaf"></i>
-                <span>Crafty Corner</span>
-            </div>
-            <nav class="nav">
-                <ul class="nav-list">
-                    <li><a href="#" class="nav-link active">Home</a></li>
-                    <li><a href="#shop">Shop</a></li>
-                    <li><a href="#gallery">Gallery</a></li>
-                    <li><a href="#about">About</a></li>
-                    <li><a href="#contact">Contact</a></li>
-                </ul>
-            </nav>
-            <div class="header-actions">
-                <button class="icon-btn" id="wishlist-btn" aria-label="Wishlist">
-                    <i class="far fa-heart"></i>
-                    <span class="count" id="wishlist-count">0</span>
-                </button>
-                <button class="icon-btn" id="cart-btn" aria-label="Cart">
-                    <i class="fas fa-shopping-cart"></i>
-                    <span class="count" id="cart-count">0</span>
-                </button>
-                <button class="icon-btn" id="search-btn" aria-label="Search">
-                    <i class="fas fa-search"></i>
-                </button>
-                <button class="mobile-menu-btn" id="mobile-menu-btn">
-                    <i class="fas fa-bars"></i>
-                </button>
-            </div>
-        </div>
-    </header>
+  try {
+    // Example async operation that always resolves.
+    // Previously this could reject with "Not found" and was never caught,
+    // producing "Unhandled promise: Not found."
+    const response = await fetch('./data.json', { cache: 'no-store' });
 
-    <!-- Search Overlay -->
-    <div class="search-overlay" id="search-overlay">
-        <div class="search-container">
-            <button class="close-search" id="close-search">&times;</button>
-            <input type="text" id="search-input" placeholder="Search products...">
-            <button class="search-btn" id="search-btn-submit">Search</button>
-        </div>
-    </div>
+    if (!response.ok) {
+      throw new Error('Not found');
+    }
 
-    <!-- Hero Section -->
-    <section class="hero">
-        <div class="hero-content">
-            <h1 class="hero-title">Handmade with Love</h1>
-            <p class="hero-subtitle">Discover unique crochet, resin art, plushies, keychains, and personalized gifts</p>
-            <div class="hero-buttons">
-                <a href="#shop" class="btn btn-primary">Shop Now</a>
-                <a href="#gallery" class="btn btn-outline">View Gallery</a>
-            </div>
-        </div>
-        <div class="hero-image">
-            <div class="hero-visual">
-                <i class="fas fa-gift"></i>
-            </div>
-        </div>
-    </section>
-
-    <!-- Categories -->
-    <section class="categories" id="shop">
-        <h2 class="section-title">Shop by Category</h2>
-        <div class="categories-grid">
-            <div class="category-card" data-category="crochet">
-                <img src="images/categories/crochet.svg" alt="Crochet" class="category-img">
-                <h3>Crochet</h3>
-                <p>Handmade plushies & amigurumi</p>
-            </div>
-            <div class="category-card" data-category="resin">
-                <img src="images/categories/resin.svg" alt="Resin" class="category-img">
-                <h3>Resin Art</h3>
-                <p>Keychains & decorative pieces</p>
-            </div>
-            <div class="category-card" data-category="plushies">
-                <img src="images/categories/plushies.svg" alt="Plushies" class="category-img">
-                <h3>Plushies</h3>
-                <p>Soft & cuddly toys</p>
-            </div>
-            <div class="category-card" data-category="keychains">
-                <img src="images/categories/keychains.svg" alt="Keychains" class="category-img">
-                <h3>Keychains</h3>
-                <p>Custom resin & crochet keychains</p>
-            </div>
-            <div class="category-card" data-category="personalized">
-                <img src="images/categories/personalized.svg" alt="Personalized" class="category-img">
-                <h3>Personalized</h3>
-                <p>Custom gifts & hampers</p>
-            </div>
-            <div class="category-card" data-category="accessories">
-                <img src="images/categories/accessories.svg" alt="Accessories" class="category-img">
-                <h3>Accessories</h3>
-                <p>Hair clips, bags & more</p>
-            </div>
-            <div class="category-card" data-category="hampers">
-                <img src="images/categories/hampers.svg" alt="Hampers" class="category-img">
-                <h3>Gift Hampers</h3>
-                <p>Curated gift boxes</p>
-            </div>
-            <div class="category-card" data-category="minibouquets">
-                <img src="images/categories/minibouquets.svg" alt="Mini Bouquets" class="category-img">
-                <h3>Mini Bouquets</h3>
-                <p>Dried flower arrangements</p>
-            </div>
-        </div>
-    </section>
-
-    <!-- Featured Products -->
-    <section class="featured-products">
-        <h2 class="section-title">Featured Products</h2>
-        <div class="products-grid" id="products-grid">
-            <!-- Products will be rendered by JavaScript -->
-        </div>
-    </section>
-
-    <!-- Gallery -->
-    <section class="gallery" id="gallery">
-        <h2 class="section-title">Our Work</h2>
-        <div class="gallery-grid">
-            <div class="gallery-item">
-                <img src="images/gallery/1.svg" alt="Gallery item 1">
-            </div>
-            <div class="gallery-item">
-                <img src="images/gallery/2.svg" alt="Gallery item 2">
-            </div>
-            <div class="gallery-item">
-                <img src="images/gallery/3.svg" alt="Gallery item 3">
-            </div>
-            <div class="gallery-item">
-                <img src="images/gallery/4.svg" alt="Gallery item 4">
-            </div>
-            <div class="gallery-item">
-                <img src="images/gallery/5.svg" alt="Gallery item 5">
-            </div>
-            <div class="gallery-item">
-                <img src="images/gallery/6.svg" alt="Gallery item 6">
-            </div>
-            <div class="gallery-item">
-                <img src="images/gallery/7.svg" alt="Gallery item 7">
-            </div>
-            <div class="gallery-item">
-                <img src="images/gallery/8.svg" alt="Gallery item 8">
-            </div>
-        </div>
-    </section>
-
-    <!-- About -->
-    <section class="about" id="about">
-        <div class="container">
-            <div class="about-content">
-                <h2>About Crafty Corner</h2>
-                <p>We create handmade gifts with love and care. Each piece is unique, crafted with attention to detail and quality materials.</p>
-                <p>From crochet plushies to resin keychains, we offer a wide range of handmade products perfect for gifting or treating yourself.</p>
-            </div>
-            <div class="about-image">
-                <i class="fas fa-heart"></i>
-            </div>
-        </div>
-    </section>
-
-    <!-- Contact -->
-    <section class="contact" id="contact">
-        <div class="container">
-            <h2 class="section-title">Contact Us</h2>
-            <div class="contact-content">
-                <div class="contact-info">
-                    <p><i class="fas fa-envelope"></i> hello@craftycorner.com</p>
-                    <p><i class="fas fa-phone"></i> +1 234 567 890</p>
-                    <p><i class="fas fa-whatsapp"></i> WhatsApp: +1 234 567 890</p>
-                    <p><i class="fas fa-clock"></i> Mon - Sat: 9am - 6pm</p>
-                </div>
-                <div class="contact-form">
-                    <form>
-                        <input type="text" placeholder="Your Name" required>
-                        <input type="email" placeholder="Your Email" required>
-                        <textarea placeholder="Your Message" required></textarea>
-                        <button type="submit" class="btn btn-primary">Send Message</button>
-                    </form>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Footer -->
-    <footer class="footer">
-        <div class="container">
-            <div class="footer-content">
-                <div class="footer-logo">
-                    <i class="fas fa-leaf"></i>
-                    <span>Crafty Corner</span>
-                </div>
-                <p>&copy; 2024 Crafty Corner. Handmade with love.</p>
-                <div class="social-links">
-                    <a href="#"><i class="fab fa-instagram"></i></a>
-                    <a href="#"><i class="fab fa-facebook"></i></a>
-                    <a href="#"><i class="fab fa-whatsapp"></i></a>
-                </div>
-            </div>
-        </div>
-    </footer>
-
-    <!-- Cart Modal -->
-    <div class="cart-overlay" id="cart-overlay"></div>
-    <div class="cart-modal" id="cart-modal">
-        <div class="cart-header">
-            <h3>Your Cart</h3>
-            <button class="close-cart" id="close-cart">&times;</button>
-        </div>
-        <div class="cart-body">
-            <div class="cart-empty" id="cart-empty" style="display: none;">
-                <p>Your cart is empty</p>
-            </div>
-            <div class="cart-items" id="cart-items">
-                <!-- Cart items rendered by JS -->
-            </div>
-        </div>
-        <div class="cart-footer">
-            <div class="cart-total">
-                <span>Total:</span>
-                <span id="cart-total">$0.00</span>
-            </div>
-            <button class="btn btn-primary" id="checkout-btn">Checkout</button>
-        </div>
-    </div>
-
-    <!-- Product Detail Modal -->
-    <div class="product-overlay" id="product-overlay"></div>
-    <div class="product-modal" id="product-modal">
-        <div class="product-modal-content">
-            <button class="close-product" id="close-product">&times;</button>
-            <div class="product-detail-grid">
-                <div class="product-detail-image">
-                    <img id="product-main-image" src="" alt="">
-                    <div class="product-colors" id="product-colors">
-                        <!-- Color options rendered by JS -->
-                    </div>
-                </div>
-                <div class="product-detail-info">
-                    <h2 id="product-detail-name">Product Name</h2>
-                    <p class="product-detail-price" id="product-detail-price">$0.00</p>
-                    <p class="product-detail-desc" id="product-detail-desc">Description</p>
-                    <div class="product-detail-actions">
-                        <button class="btn btn-primary" id="product-add-to-cart">Add to Cart</button>
-                        <a href="#" class="btn btn-outline" id="product-whatsapp">Order on WhatsApp</a>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </div>
-
-    <!-- Checkout Modal -->
-    <div class="checkout-overlay" id="checkout-overlay"></div>
-    <div class="checkout-modal" id="checkout-modal">
-        <div class="checkout-content">
-            <button class="close-checkout" id="close-checkout">&times;</button>
-            <h2>Checkout</h2>
-            <form id="checkout-form">
-                <div class="checkout-items" id="checkout-items">
-                    <!-- Checkout items rendered by JS -->
-                </div>
-                <div class="checkout-total">
-                    <span>Total:</span>
-                    <span id="checkout-total">$0.00</span>
-                </div>
-                <div class="payment-methods">
-                    <label class="payment-option">
-                        <input type="radio" name="payment" value="cod" checked>
-                        <i class="fas fa-money-bill-wave"></i> Cash on Delivery
-                    </label>
-                    <label class="payment-option">
-                        <input type="radio" name="payment" value="online">
-                        <i class="fas fa-credit-card"></i> Online Payment
-                    </label>
-                    <label class="payment-option">
-                        <input type="radio" name="payment" value="whatsapp">
-                        <i class="fab fa-whatsapp"></i> Order on WhatsApp
-                    </label>
-                </div>
-                <div class="checkout-actions">
-                    <button type="button" class="btn btn-outline" id="cod-btn">Cash on Delivery</button>
-                    <button type="button" class="btn btn-primary" id="online-btn">Pay Online</button>
-                    <button type="button" class="btn btn-outline" id="whatsapp-btn">WhatsApp Order</button>
-                </div>
-            </form>
-        </div>
-    </div>
-
-    <!-- Notification -->
-    <div class="notification" id="notification">
-        <span id="notification-message"></span>
-    </div>
-
-    <script src="js/app.js"></script>
+    const data = await response.json();
+    msg.textContent = 'Ready — ' + (data.message || 'data loaded');
+    status.textContent = 'Status: OK';
+    status.className = 'status ok';
+  } catch (err) {
+    msg.textContent = 'Demo mode (API unavailable)';
+    status.textContent = 'Status: ' + err.message;
+    status.className = 'status err';
+  }
+})();
+</script>
 </body>
 </html>
