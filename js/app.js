@@ -1,441 +1,653 @@
 // ShopBloomies.pk - E-commerce JavaScript
-// Handles cart, wishlist, search, filters, and checkout
+// All data, cart, wishlist, and UI interactions
 
+// Product data with PKR prices
 const products = [
-  {
-    id: 1,
-    name: "Cute Bear Keychain",
-    category: "keychains",
-    price: 899,
-    image: "images/products/keychain-1.svg",
-    description: "Adorable handmade bear keychain with soft pastel colors. Perfect for your bag or keys!",
-    colors: ["Pink", "Lavender", "Cream"],
-    customizable: true
-  },
-  {
-    id: 2,
-    name: "Crochet Flower Bouquet",
-    category: "crochet",
-    price: 1499,
-    image: "images/products/crochet-1.svg",
-    description: "Hand-crocheted flowers that never wilt. A beautiful gift that lasts forever.",
-    colors: ["Pastel Mix", "Pink & White", "Lavender"],
-    customizable: true
-  },
-  {
-    id: 3,
-    name: "Aesthetic Gift Hamper",
-    category: "hampers",
-    price: 2499,
-    image: "images/products/giftbox-1.svg",
-    description: "Complete gift hamper with beautiful packaging, perfect for any special occasion.",
-    colors: ["Peach", "Lavender", "Cream"],
-    customizable: false
-  },
-  {
-    id: 4,
-    name: "Mini Plush Bunny",
-    category: "plushies",
-    price: 1299,
-    image: "images/products/keychain-1.svg",
-    description: "Soft and cuddly mini bunny plushie, handmade with love.",
-    colors: ["White", "Pink", "Lavender"],
-    customizable: true
-  },
-  {
-    id: 5,
-    name: "Personalized Name Keychain",
-    category: "personalized",
-    price: 1099,
-    image: "images/products/keychain-1.svg",
-    description: "Custom keychain with your name or a special message. Made just for you!",
-    colors: ["Pink", "Lavender", "Cream", "Peach"],
-    customizable: true
-  },
-  {
-    id: 6,
-    name: "Resin Art Coaster Set",
-    category: "resin",
-    price: 1199,
-    image: "images/products/giftbox-1.svg",
-    description: "Handmade resin coasters with dried flowers. Aesthetic and functional.",
-    colors: ["Pastel Mix", "Pink", "Lavender"],
-    customizable: false
-  },
-  {
-    id: 7,
-    name: "Crochet Mini Bouquet",
-    category: "minibouquets",
-    price: 999,
-    image: "images/products/crochet-1.svg",
-    description: "Tiny crochet flower bouquet in aesthetic wrapping. Perfect for gifting.",
-    colors: ["Pink & White", "Lavender", "Peach"],
-    customizable: true
-  },
-  {
-    id: 8,
-    name: "Aesthetic Hair Clips Set",
-    category: "accessories",
-    price: 699,
-    image: "images/products/keychain-1.svg",
-    description: "Cute aesthetic hair clips with pearls and ribbons. For your daily style.",
-    colors: ["Pastel Mix", "Pink", "Cream"],
-    customizable: false
-  }
+    {
+        id: 1,
+        name: "Pastel Daisy Keychain",
+        category: "keychains",
+        price: 450,
+        originalPrice: 550,
+        image: "images/products/keychain-1.svg",
+        images: ["images/products/keychain-1.svg"],
+        colors: ["#FFB7CE", "#D8BFD8", "#FFDAB9", "#FFF5E6"],
+        description: "A cute handmade daisy keychain in pastel colors. Perfect for bags, keys, or as a gift charm.",
+        inStock: true,
+        badge: "Sale"
+    },
+    {
+        id: 2,
+        name: "Crochet Rose Bouquet",
+        category: "crochet",
+        price: 1800,
+        originalPrice: 2200,
+        image: "images/products/crochet-1.svg",
+        images: ["images/products/crochet-1.svg"],
+        colors: ["#FFB7CE", "#D8BFD8", "#FFDAB9"],
+        description: "Everlasting crochet roses in a beautiful bouquet. No water needed, just love!",
+        inStock: true,
+        badge: "Best Seller"
+    },
+    {
+        id: 3,
+        name: "Aesthetic Gift Box",
+        category: "accessories",
+        price: 1200,
+        originalPrice: null,
+        image: "images/products/giftbox-1.svg",
+        images: ["images/products/giftbox-1.svg"],
+        colors: ["#FFF5E6", "#FFB7CE", "#D8BFD8"],
+        description: "Beautifully packed gift box with ribbon. Ready to surprise someone special.",
+        inStock: true,
+        badge: "New"
+    },
+    {
+        id: 4,
+        name: "Mini Crochet Bear",
+        category: "plushies",
+        price: 950,
+        originalPrice: null,
+        image: "images/products/keychain-1.svg",
+        images: ["images/products/keychain-1.svg"],
+        colors: ["#FFDAB9", "#D8BFD8", "#FFF5E6"],
+        description: "Tiny handmade crochet bear, soft and cuddly. Fits in your palm!",
+        inStock: true,
+        badge: null
+    },
+    {
+        id: 5,
+        name: "Personalized Name Keychain",
+        category: "personalized",
+        price: 650,
+        originalPrice: null,
+        image: "images/products/keychain-1.svg",
+        images: ["images/products/keychain-1.svg"],
+        colors: ["#FFB7CE", "#D8BFD8", "#FFDAB9", "#FFF5E6"],
+        description: "Custom keychain with your name or initials. Choose your favorite pastel color.",
+        inStock: true,
+        badge: "Popular"
+    },
+    {
+        id: 6,
+        name: "Resin Flower Bookmark",
+        category: "resin",
+        price: 550,
+        originalPrice: 650,
+        image: "images/products/crochet-1.svg",
+        images: ["images/products/crochet-1.svg"],
+        colors: ["#FFF5E6", "#FFB7CE"],
+        description: "Real pressed flowers in resin. A cute bookmark for your favorite reads.",
+        inStock: true,
+        badge: "Sale"
+    },
+    {
+        id: 7,
+        name: "Mini Flower Bouquet",
+        category: "minibouquets",
+        price: 750,
+        originalPrice: null,
+        image: "images/products/giftbox-1.svg",
+        images: ["images/products/giftbox-1.svg"],
+        colors: ["#FFB7CE", "#D8BFD8", "#FFDAB9"],
+        description: "Tiny bouquet of handmade flowers. Perfect for gifting or desk decor.",
+        inStock: true,
+        badge: null
+    },
+    {
+        id: 8,
+        name: "Gift Hamper Set",
+        category: "hampers",
+        price: 3500,
+        originalPrice: 4000,
+        image: "images/products/giftbox-1.svg",
+        images: ["images/products/giftbox-1.svg"],
+        colors: ["#FFF5E6", "#FFB7CE"],
+        description: "Complete gift hamper with keychain, bookmark, and cute accessories.",
+        inStock: true,
+        badge: "Sale"
+    }
 ];
 
-// State
-let cart = JSON.parse(localStorage.getItem('bloomies_cart')) || [];
-let wishlist = JSON.parse(localStorage.getItem('bloomies_wishlist')) || [];
+// Cart state
+let cart = JSON.parse(localStorage.getItem('bloomies-cart')) || [];
+let wishlist = JSON.parse(localStorage.getItem('bloomies-wishlist')) || [];
 
 // Initialize
-document.addEventListener('DOMContentLoaded', () => {
-  updateCartCount();
-  updateWishlistCount();
-  renderProducts();
-  setupSearch();
-  setupCategoryFilters();
-  setupCartModal();
-  setupCheckout();
+document.addEventListener('DOMContentLoaded', function() {
+    renderProducts();
+    setupSearch();
+    setupCategoryFilters();
+    setupCartModal();
+    setupCheckout();
+    updateCartCount();
+    updateWishlistCount();
 });
 
-// Render products on shop page
-function renderProducts(filterCategory = null, searchTerm = '') {
-  const container = document.getElementById('products-grid');
-  if (!container) return;
+// Render products to grid
+function renderProducts(filter = 'all') {
+    const grid = document.getElementById('products-grid');
+    if (!grid) return;
 
-  const filtered = products.filter(p => {
-    const matchCategory = !filterCategory || p.category === filterCategory;
-    const matchSearch = p.name.toLowerCase().includes(searchTerm.toLowerCase());
-    return matchCategory && matchSearch;
-  });
+    grid.innerHTML = '';
 
-  container.innerHTML = filtered.map(product => `
-    <article class="product-card" data-id="${product.id}">
-      <div class="product-image">
-        <img src="${product.image}" alt="${product.name}" loading="lazy">
-        <div class="product-overlay">
-          <button class="wishlist-btn ${wishlist.includes(product.id) ? 'active' : ''}" onclick="toggleWishlist(${product.id})">
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-              <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78 1 1 0 0 0 1.41 0L12 8.5l3.72 3.72a1 1 0 0 0 1.41 0 5.5 5.5 0 0 0 7.78-7.78z"/>
-            </svg>
-          </button>
-        </div>
-      </div>
-      <div class="product-info">
-        <span class="product-category">${product.category}</span>
-        <h3 class="product-title">${product.name}</h3>
-        <p class="product-price">PKR ${product.price.toLocaleString()}</p>
-        ${product.customizable ? '<span class="custom-badge">✨ Customizable</span>' : ''}
-        <div class="product-actions">
-          <button class="btn-add-to-cart" onclick="addToCart(${product.id})">Add to Cart</button>
-          <button class="btn-quick-view" onclick="openProductDetail(${product.id})">Quick View</button>
-        </div>
-      </div>
-    </article>
-  `).join('');
-}
+    const filtered = filter === 'all'
+        ? products
+        : products.filter(p => p.category === filter);
 
-// Search functionality
-function setupSearch() {
-  const searchInput = document.getElementById('search-input');
-  if (!searchInput) return;
+    filtered.forEach(product => {
+        const isWishlisted = wishlist.includes(product.id);
+        const discount = product.originalPrice
+            ? Math.round(((product.originalPrice - product.price) / product.originalPrice) * 100)
+            : 0;
 
-  searchInput.addEventListener('input', (e) => {
-    renderProducts(null, e.target.value);
-  });
-}
-
-// Category filter
-function setupCategoryFilters() {
-  const filterBtns = document.querySelectorAll('.category-filter');
-  filterBtns.forEach(btn => {
-    btn.addEventListener('click', () => {
-      filterBtns.forEach(b => b.classList.remove('active'));
-      btn.classList.add('active');
-      const category = btn.dataset.category;
-      renderProducts(category === 'all' ? null : category);
+        const card = document.createElement('article');
+        card.className = 'product-card';
+        card.innerHTML = `
+            <div class="product-image">
+                <img src="${product.image}" alt="${product.name}" loading="lazy">
+                ${product.badge ? `<span class="product-badge">${product.badge}</span>` : ''}
+                ${discount > 0 ? `<span class="discount-badge">-${discount}%</span>` : ''}
+                <button class="wishlist-btn ${isWishlisted ? 'active' : ''}" data-id="${product.id}">
+                    <i class="fa-solid fa-heart"></i>
+                </button>
+            </div>
+            <div class="product-info">
+                <span class="product-category">${product.category}</span>
+                <h3 class="product-name">${product.name}</h3>
+                <div class="product-price">
+                    <span class="current">PKR ${product.price}</span>
+                    ${product.originalPrice ? `<span class="original">PKR ${product.originalPrice}</span>` : ''}
+                </div>
+                <div class="product-actions">
+                    <button class="add-to-cart" data-id="${product.id}">Add to Cart</button>
+                    <button class="quick-view" data-id="${product.id}"><i class="fa-solid fa-eye"></i></button>
+                </div>
+            </div>
+        `;
+        grid.appendChild(card);
     });
-  });
+
+    // Re-attach event listeners after render
+    attachProductListeners();
+}
+
+function attachProductListeners() {
+    // Wishlist buttons
+    document.querySelectorAll('.wishlist-btn').forEach(btn => {
+        btn.addEventListener('click', (e) => {
+            e.stopPropagation();
+            const id = parseInt(btn.dataset.id);
+            toggleWishlist(id);
+        });
+    });
+
+    // Add to cart buttons
+    document.querySelectorAll('.add-to-cart').forEach(btn => {
+        btn.addEventListener('click', (e) => {
+            e.stopPropagation();
+            const id = parseInt(btn.dataset.id);
+            addToCart(id);
+        });
+    });
+
+    // Quick view
+    document.querySelectorAll('.quick-view').forEach(btn => {
+        btn.addEventListener('click', (e) => {
+            e.stopPropagation();
+            const id = parseInt(btn.dataset.id);
+            openProductDetail(id);
+        });
+    });
+
+    // Card click for detail
+    document.querySelectorAll('.product-card').forEach(card => {
+        card.addEventListener('click', () => {
+            const id = parseInt(card.querySelector('[data-id]').dataset.id);
+            openProductDetail(id);
+        });
+    });
+}
+
+// Search
+function setupSearch() {
+    const searchBtn = document.getElementById('search-btn');
+    const closeSearch = document.getElementById('close-search');
+    const overlay = document.getElementById('search-overlay');
+    const input = document.getElementById('search-input');
+
+    if (!searchBtn || !overlay) return;
+
+    searchBtn.addEventListener('click', (e) => {
+        e.preventDefault();
+        overlay.classList.add('active');
+        input.focus();
+    });
+
+    closeSearch.addEventListener('click', () => {
+        overlay.classList.remove('active');
+    });
+
+    input.addEventListener('input', (e) => {
+        const term = e.target.value.toLowerCase();
+        const filtered = products.filter(p =>
+            p.name.toLowerCase().includes(term) ||
+            p.category.toLowerCase().includes(term)
+        );
+        renderFiltered(filtered);
+    });
+}
+
+function renderFiltered(filteredProducts) {
+    const grid = document.getElementById('products-grid');
+    if (!grid) return;
+    grid.innerHTML = '';
+
+    filteredProducts.forEach(product => {
+        const isWishlisted = wishlist.includes(product.id);
+        const card = document.createElement('article');
+        card.className = 'product-card';
+        card.innerHTML = `
+            <div class="product-image">
+                <img src="${product.image}" alt="${product.name}" loading="lazy">
+                <button class="wishlist-btn ${isWishlisted ? 'active' : ''}" data-id="${product.id}">
+                    <i class="fa-solid fa-heart"></i>
+                </button>
+            </div>
+            <div class="product-info">
+                <span class="product-category">${product.category}</span>
+                <h3 class="product-name">${product.name}</h3>
+                <div class="product-price">
+                    <span class="current">PKR ${product.price}</span>
+                </div>
+                <div class="product-actions">
+                    <button class="add-to-cart" data-id="${product.id}">Add to Cart</button>
+                </div>
+            </div>
+        `;
+        grid.appendChild(card);
+    });
+    attachProductListeners();
+}
+
+// Category filters
+function setupCategoryFilters() {
+    const filterBtns = document.querySelectorAll('.filter-btn');
+    filterBtns.forEach(btn => {
+        btn.addEventListener('click', () => {
+            filterBtns.forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+            renderProducts(btn.dataset.filter);
+        });
+    });
 }
 
 // Cart functions
-function addToCart(productId) {
-  const product = products.find(p => p.id === productId);
-  if (!product) return;
+function addToCart(id) {
+    const product = products.find(p => p.id === id);
+    if (!product) return;
 
-  const existing = cart.find(item => item.id === productId);
-  if (existing) {
-    existing.quantity += 1;
-  } else {
-    cart.push({ ...product, quantity: 1 });
-  }
+    const existing = cart.find(item => item.id === id);
+    if (existing) {
+        existing.qty += 1;
+    } else {
+        cart.push({ id: id, qty: 1 });
+    }
 
-  saveCart();
-  updateCartCount();
-  showNotification(`${product.name} added to cart!`);
+    saveCart();
+    updateCartCount();
+    showNotification(`${product.name} added to cart!`);
+    openCart();
 }
 
-function removeFromCart(productId) {
-  cart = cart.filter(item => item.id !== productId);
-  saveCart();
-  updateCartCount();
-  renderCart();
-}
-
-function updateQuantity(productId, change) {
-  const item = cart.find(item => item.id === productId);
-  if (!item) return;
-
-  item.quantity += change;
-  if (item.quantity <= 0) {
-    removeFromCart(productId);
-  } else {
+function removeFromCart(id) {
+    cart = cart.filter(item => item.id !== id);
     saveCart();
     updateCartCount();
     renderCart();
-  }
+}
+
+function updateQuantity(id, change) {
+    const item = cart.find(i => i.id === id);
+    if (!item) return;
+
+    item.qty += change;
+    if (item.qty <= 0) {
+        removeFromCart(id);
+    } else {
+        saveCart();
+        updateCartCount();
+        renderCart();
+    }
 }
 
 function saveCart() {
-  localStorage.setItem('bloomies_cart', JSON.stringify(cart));
+    localStorage.setItem('bloomies-cart', JSON.stringify(cart));
 }
 
 function updateCartCount() {
-  const count = cart.reduce((sum, item) => sum + item.quantity, 0);
-  const badges = document.querySelectorAll('.cart-count');
-  badges.forEach(badge => {
-    badge.textContent = count;
-    badge.style.display = count > 0 ? 'flex' : 'none';
-  });
+    const count = cart.reduce((sum, item) => sum + item.qty, 0);
+    const elements = document.querySelectorAll('.cart-count');
+    elements.forEach(el => el.textContent = count);
 }
 
 function getCartTotal() {
-  return cart.reduce((sum, item) => sum + (item.price * item.quantity), 0);
+    return cart.reduce((sum, item) => {
+        const product = products.find(p => p.id === item.id);
+        return product ? sum + (product.price * item.qty) : sum;
+    }, 0);
 }
 
 // Wishlist functions
-function toggleWishlist(productId) {
-  const index = wishlist.indexOf(productId);
-  if (index > -1) {
-    wishlist.splice(index, 1);
-  } else {
-    wishlist.push(productId);
-  }
-  localStorage.setItem('bloomies_wishlist', JSON.stringify(wishlist));
-  updateWishlistCount();
-  renderProducts(); // Re-render to update heart states
+function toggleWishlist(id) {
+    const index = wishlist.indexOf(id);
+    if (index > -1) {
+        wishlist.splice(index, 1);
+    } else {
+        wishlist.push(id);
+    }
+    localStorage.setItem('bloomies-wishlist', JSON.stringify(wishlist));
+    updateWishlistCount();
+    renderProducts();
 }
 
 function updateWishlistCount() {
-  const badges = document.querySelectorAll('.wishlist-count');
-  badges.forEach(badge => {
-    badge.textContent = wishlist.length;
-    badge.style.display = wishlist.length > 0 ? 'flex' : 'none';
-  });
+    const elements = document.querySelectorAll('.wishlist-count');
+    elements.forEach(el => el.textContent = wishlist.length);
 }
 
-// Cart modal
+// Cart Modal
 function setupCartModal() {
-  const cartBtn = document.getElementById('cart-btn');
-  const cartModal = document.getElementById('cart-modal');
-  const closeCart = document.getElementById('close-cart');
-  const checkoutBtn = document.getElementById('checkout-btn');
+    const cartBtn = document.getElementById('cart-btn');
+    const closeCart = document.getElementById('close-cart');
+    const overlay = document.getElementById('cart-overlay');
+    const modal = document.getElementById('cart-modal');
+    const checkoutBtn = document.getElementById('checkout-btn');
 
-  if (cartBtn) cartBtn.addEventListener('click', () => {
-    renderCart();
-    cartModal.classList.add('active');
-  });
+    if (!cartBtn || !modal) return;
 
-  if (closeCart) closeCart.addEventListener('click', () => {
-    cartModal.classList.remove('active');
-  });
-
-  if (checkoutBtn) checkoutBtn.addEventListener('click', () => {
-    cartModal.classList.remove('active');
-    window.location.href = 'checkout.html';
-  });
-
-  // Close on outside click
-  if (cartModal) {
-    cartModal.addEventListener('click', (e) => {
-      if (e.target === cartModal) cartModal.classList.remove('active');
+    cartBtn.addEventListener('click', (e) => {
+        e.preventDefault();
+        openCart();
     });
-  }
+
+    closeCart.addEventListener('click', closeCartModal);
+    overlay.addEventListener('click', closeCartModal);
+
+    checkoutBtn.addEventListener('click', () => {
+        closeCartModal();
+        openCheckout();
+    });
+}
+
+function openCart() {
+    const modal = document.getElementById('cart-modal');
+    const overlay = document.getElementById('cart-overlay');
+    const empty = document.getElementById('cart-empty');
+    const itemsContainer = document.getElementById('cart-items');
+
+    if (cart.length === 0) {
+        empty.style.display = 'block';
+        itemsContainer.style.display = 'none';
+    } else {
+        empty.style.display = 'none';
+        itemsContainer.style.display = 'block';
+        renderCart();
+    }
+
+    modal.classList.add('active');
+    overlay.classList.add('active');
+    document.body.style.overflow = 'hidden';
+}
+
+function closeCartModal() {
+    const modal = document.getElementById('cart-modal');
+    const overlay = document.getElementById('cart-overlay');
+    modal.classList.remove('active');
+    overlay.classList.remove('active');
+    document.body.style.overflow = '';
 }
 
 function renderCart() {
-  const container = document.getElementById('cart-items');
-  const totalEl = document.getElementById('cart-total');
-  if (!container || !totalEl) return;
+    const container = document.getElementById('cart-items');
+    const totalEl = document.getElementById('cart-total');
+    if (!container) return;
 
-  if (cart.length === 0) {
-    container.innerHTML = `
-      <div class="cart-empty">
-        <p>Your cart is empty 🌸</p>
-        <button onclick="document.getElementById('cart-modal').classList.remove('active')" class="btn-continue">Continue Shopping</button>
-      </div>
-    `;
-    totalEl.textContent = 'PKR 0';
-    return;
-  }
+    container.innerHTML = '';
 
-  container.innerHTML = cart.map(item => `
-    <div class="cart-item">
-      <img src="${item.image}" alt="${item.name}" class="cart-item-image">
-      <div class="cart-item-info">
-        <h4 class="cart-item-title">${item.name}</h4>
-        <p class="cart-item-price">PKR ${item.price.toLocaleString()}</p>
-        <div class="cart-item-quantity">
-          <button class="qty-btn" onclick="updateQuantity(${item.id}, -1)">-</button>
-          <span>${item.quantity}</span>
-          <button class="qty-btn" onclick="updateQuantity(${item.id}, 1)">+</button>
-        </div>
-      </div>
-      <button class="cart-item-remove" onclick="removeFromCart(${item.id)}">Remove</button>
-    </div>
-  `).join('');
+    cart.forEach(item => {
+        const product = products.find(p => p.id === item.id);
+        if (!product) return;
 
-  totalEl.textContent = `PKR ${getCartTotal().toLocaleString()}`;
+        const cartItem = document.createElement('div');
+        cartItem.className = 'cart-item';
+        cartItem.innerHTML = `
+            <div class="cart-item-image">
+                <img src="${product.image}" alt="${product.name}">
+            </div>
+            <div class="cart-item-info">
+                <h4>${product.name}</h4>
+                <div class="cart-item-price">PKR ${product.price}</div>
+                <div class="cart-qty">
+                    <button class="qty-btn" data-id="${product.id}" data-change="-1">-</button>
+                    <span>${item.qty}</span>
+                    <button class="qty-btn" data-id="${product.id}" data-change="1">+</button>
+                </div>
+            </div>
+            <button class="remove-item" data-id="${product.id}"><i class="fa-solid fa-trash"></i></button>
+        `;
+        container.appendChild(cartItem);
+    });
+
+    // Attach cart item listeners
+    container.querySelectorAll('.qty-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+            const id = parseInt(btn.dataset.id);
+            const change = parseInt(btn.dataset.change);
+            updateQuantity(id, change);
+        });
+    });
+
+    container.querySelectorAll('.remove-item').forEach(btn => {
+        btn.addEventListener('click', () => {
+            const id = parseInt(btn.dataset.id);
+            removeFromCart(id);
+        });
+    });
+
+    if (totalEl) {
+        totalEl.textContent = `PKR ${getCartTotal()}`;
+    }
 }
 
 // Notification
 function showNotification(message) {
-  let notification = document.getElementById('notification');
-  if (!notification) {
-    notification = document.createElement('div');
-    notification.id = 'notification';
-    notification.style.cssText = `
-      position: fixed;
-      bottom: 30px;
-      left: 50%;
-      transform: translateX(-50%);
-      background: #880e4f;
-      color: white;
-      padding: 12px 24px;
-      border-radius: 50px;
-      box-shadow: 0 4px 20px rgba(0,0,0,0.2);
-      z-index: 1000;
-      font-family: 'Dancing Script', cursive;
-      font-size: 1.2rem;
-      opacity: 0;
-      transition: opacity 0.3s;
-    `;
-    document.body.appendChild(notification);
-  }
+    const notif = document.getElementById('notification');
+    const msg = document.getElementById('notification-message');
+    if (!notif) return;
 
-  notification.textContent = message;
-  notification.style.opacity = '1';
-  setTimeout(() => {
-    notification.style.opacity = '0';
-  }, 3000);
+    msg.textContent = message;
+    notif.classList.add('show');
+
+    setTimeout(() => {
+        notif.classList.remove('show');
+    }, 3000);
 }
 
-// Product detail
-function openProductDetail(productId) {
-  const product = products.find(p => p.id === productId);
-  if (!product) return;
+// Product Detail Modal
+function openProductDetail(id) {
+    const product = products.find(p => p.id === id);
+    if (!product) return;
 
-  localStorage.setItem('bloomies_selected_product', JSON.stringify(product));
-  window.location.href = `product.html?id=${product.id}`;
-}
+    document.getElementById('product-detail-name').textContent = product.name;
+    document.getElementById('product-detail-price').textContent = `PKR ${product.price}`;
+    document.getElementById('product-detail-desc').textContent = product.description;
+    document.getElementById('product-main-image').innerHTML = `<img src="${product.image}" alt="${product.name}">`;
 
-// Checkout setup
-function setupCheckout() {
-  const form = document.getElementById('checkout-form');
-  const codBtn = document.getElementById('cod-btn');
-  const onlineBtn = document.getElementById('online-btn');
-  const whatsappBtn = document.getElementById('whatsapp-btn');
+    // Color options
+    const colorContainer = document.getElementById('product-colors');
+    colorContainer.innerHTML = '';
+    product.colors.forEach(color => {
+        const div = document.createElement('div');
+        div.className = 'color-option';
+        div.style.backgroundColor = color;
+        div.dataset.color = color;
+        colorContainer.appendChild(div);
+    });
 
-  if (!form) return;
+    const modal = document.getElementById('product-modal');
+    const overlay = document.getElementById('product-overlay');
+    modal.classList.add('active');
+    overlay.classList.add('active');
+    document.body.style.overflow = 'hidden';
 
-  // Load cart items for checkout
-  renderCheckoutItems();
+    // Close listeners
+    document.getElementById('close-product').onclick = closeProductModal;
+    document.getElementById('product-overlay').onclick = closeProductModal;
 
-  // Payment method toggle
-  let selectedPayment = 'cod';
-  if (codBtn) codBtn.addEventListener('click', () => {
-    selectedPayment = 'cod';
-    codBtn.classList.add('active');
-    onlineBtn.classList.remove('active');
-  });
-  if (onlineBtn) onlineBtn.addEventListener('click', () => {
-    selectedPayment = 'online';
-    onlineBtn.classList.add('active');
-    codBtn.classList.remove('active');
-  });
-
-  // Form submission
-  form.addEventListener('submit', (e) => {
-    e.preventDefault();
-
-    const formData = new FormData(form);
-    const order = {
-      id: 'BL' + Date.now(),
-      date: new Date().toISOString(),
-      customer: {
-        name: formData.get('name'),
-        email: formData.get('email'),
-        phone: formData.get('phone'),
-        address: formData.get('address'),
-        city: formData.get('city')
-      },
-      items: [...cart],
-      total: getCartTotal(),
-      payment: selectedPayment,
-      status: 'confirmed'
+    // Add to cart from detail
+    const addBtn = document.getElementById('product-add-to-cart');
+    addBtn.onclick = () => {
+        addToCart(id);
+        closeProductModal();
     };
 
-    // Save order
-    const orders = JSON.parse(localStorage.getItem('bloomies_orders') || '[]');
-    orders.push(order);
-    localStorage.setItem('bloomies_orders', JSON.stringify(orders));
+    // WhatsApp from detail
+    document.getElementById('product-whatsapp').onclick = () => {
+        const msg = `Hi ShopBloomies! I want to order: ${product.name} (PKR ${product.price})`;
+        const url = `https://wa.me/923000000000?text=${encodeURIComponent(msg)}`;
+        window.open(url, '_blank');
+    };
+}
+
+function closeProductModal() {
+    document.getElementById('product-modal').classList.remove('active');
+    document.getElementById('product-overlay').classList.remove('active');
+    document.body.style.overflow = '';
+}
+
+// Checkout
+function setupCheckout() {
+    const form = document.getElementById('checkout-form');
+    const codBtn = document.getElementById('cod-btn');
+    const onlineBtn = document.getElementById('online-btn');
+    const whatsappBtn = document.getElementById('whatsapp-btn');
+    const closeCheckout = document.getElementById('close-checkout');
+    const overlay = document.getElementById('checkout-overlay');
+
+    if (form) {
+        form.addEventListener('submit', (e) => {
+            e.preventDefault();
+            placeOrder('cod');
+        });
+    }
+
+    if (codBtn) codBtn.addEventListener('click', () => placeOrder('cod'));
+    if (onlineBtn) onlineBtn.addEventListener('click', () => placeOrder('online'));
+    if (whatsappBtn) whatsappBtn.addEventListener('click', orderWhatsApp);
+    if (closeCheckout) closeCheckout.addEventListener('click', closeCheckoutModal);
+    if (overlay) overlay.addEventListener('click', closeCheckoutModal);
+}
+
+function openCheckout() {
+    const modal = document.getElementById('checkout-modal');
+    const overlay = document.getElementById('checkout-overlay');
+    renderCheckoutItems();
+    modal.classList.add('active');
+    overlay.classList.add('active');
+    document.body.style.overflow = 'hidden';
+}
+
+function closeCheckoutModal() {
+    document.getElementById('checkout-modal').classList.remove('active');
+    document.getElementById('checkout-overlay').classList.remove('active');
+    document.body.style.overflow = '';
+}
+
+function renderCheckoutItems() {
+    const container = document.getElementById('checkout-items');
+    const totalEl = document.getElementById('checkout-total');
+    if (!container) return;
+
+    container.innerHTML = '';
+
+    cart.forEach(item => {
+        const product = products.find(p => p.id === item.id);
+        if (!product) return;
+
+        const div = document.createElement('div');
+        div.className = 'checkout-item';
+        div.innerHTML = `
+            <div class="checkout-item-image"><img src="${product.image}" alt="${product.name}"></div>
+            <div class="checkout-item-info">
+                <div>${product.name} x${item.qty}</div>
+                <div>PKR ${product.price * item.qty}</div>
+            </div>
+        `;
+        container.appendChild(div);
+    });
+
+    if (totalEl) {
+        totalEl.textContent = `PKR ${getCartTotal()}`;
+    }
+}
+
+function placeOrder(method) {
+    if (cart.length === 0) {
+        showNotification('Your cart is empty!');
+        return;
+    }
+
+    const form = document.getElementById('checkout-form');
+    if (!form.checkValidity()) {
+        form.reportValidity();
+        return;
+    }
+
+    const orderData = {
+        items: [...cart],
+        total: getCartTotal(),
+        method: method,
+        date: new Date().toISOString(),
+        formData: new FormData(form)
+    };
+
+    // Save order to localStorage (demo)
+    const orders = JSON.parse(localStorage.getItem('bloomies-orders') || '[]');
+    orders.push(orderData);
+    localStorage.setItem('bloomies-orders', JSON.stringify(orders));
 
     // Clear cart
     cart = [];
     saveCart();
     updateCartCount();
 
-    // WhatsApp order
-    const whatsappMessage = `*New Order from ShopBloomies.pk*\n\n*Order ID:* ${order.id}\n*Customer:* ${order.customer.name}\n*Phone:* ${order.customer.phone}\n*City:* ${order.customer.city}\n*Items:*\n${cart.map(i => `- ${i.name} x${i.quantity} = PKR ${i.price * i.quantity}`).join('\n')}\n*Total:* PKR ${order.total.toLocaleString()}\n*Payment:* ${selectedPayment === 'cod' ? 'Cash on Delivery' : 'Online Payment'}\n*Address:* ${order.customer.address}, ${order.customer.city}`;
-    
-    const whatsappUrl = `https://wa.me/923000000000?text=${encodeURIComponent(whatsappMessage)}`;
+    closeCheckoutModal();
+    showNotification(method === 'cod'
+        ? 'Order placed! We will contact you via WhatsApp.'
+        : 'Payment initiated. Check your phone for instructions.');
 
-    if (whatsappBtn) {
-      whatsappBtn.href = whatsappUrl;
-      whatsappBtn.click();
+    // WhatsApp redirect for COD
+    if (method === 'cod') {
+        setTimeout(() => {
+            const msg = `New Order from ShopBloomies.pk\nTotal: PKR ${getCartTotal()}\nMethod: Cash on Delivery`;
+            window.open(`https://wa.me/923000000000?text=${encodeURIComponent(msg)}`, '_blank');
+        }, 1000);
+    }
+}
+
+function orderWhatsApp() {
+    if (cart.length === 0) {
+        showNotification('Your cart is empty!');
+        return;
     }
 
-    // Show success
-    alert(`Order confirmed! Order ID: ${order.id}\nYou will be redirected to WhatsApp to complete your order.`);
-    window.location.href = 'index.html';
-  });
+    let msg = `Hi ShopBloomies! I want to order:\n`;
+    cart.forEach(item => {
+        const product = products.find(p => p.id === item.id);
+        msg += `- ${product.name} x${item.qty} = PKR ${product.price * item.qty}\n`;
+    });
+    msg += `\nTotal: PKR ${getCartTotal()}`;
+
+    window.open(`https://wa.me/923000000000?text=${encodeURIComponent(msg)}`, '_blank');
 }
-
-function renderCheckoutItems() {
-  const container = document.getElementById('checkout-items');
-  const totalEl = document.getElementById('checkout-total');
-  if (!container || !totalEl) return;
-
-  if (cart.length === 0) {
-    container.innerHTML = '<p>No items in cart</p>';
-    totalEl.textContent = 'PKR 0';
-    return;
-  }
-
-  container.innerHTML = cart.map(item => `
-    <div class="checkout-item">
-      <span>${item.name} x${item.quantity}</span>
-      <span>PKR ${(item.price * item.quantity).toLocaleString()}</span>
-    </div>
-  `).join('');
-
-  totalEl.textContent = `PKR ${getCartTotal().toLocaleString()}`;
-}
-
-// Global functions for HTML onclick
-window.addToCart = addToCart;
-window.toggleWishlist = toggleWishlist;
-window.updateQuantity = updateQuantity;
-window.removeFromCart = removeFromCart;
-window.openProductDetail = openProductDetail;

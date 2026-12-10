@@ -4,86 +4,74 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>ShopBloomies.pk | Handmade Gifts with Love ♡</title>
-    <meta name="description" content="Dreamy handmade gifts, cute accessories, personalized keychains, crochet bouquets and more. ShopBloomies.pk - Little things, big smiles.">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Quicksand:wght@300;400;500;600;700&family=Sacramento&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Quicksand:wght@400;500;600;700&family=Dancing+Script:wght@500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 </head>
 <body>
 
     <!-- Announcement Bar -->
     <div class="announcement-bar">
-        <span class="announcement-text">A Little Happiness Delivered to Your Doorstep ♡</span>
+        <span>🎀 A Little Happiness Delivered to Your Doorstep ♡</span>
     </div>
 
     <!-- Navigation -->
     <nav class="navbar">
         <div class="nav-container">
-            <a href="index.html" class="logo">ShopBloomies.pk</a>
+            <a href="#" class="logo">ShopBloomies.pk</a>
             
             <ul class="nav-links">
-                <li><a href="index.html" class="nav-link active">Home</a></li>
-                <li><a href="index.html#shop" class="nav-link">Shop All</a></li>
-                <li><a href="index.html#category-keychains" class="nav-link">Handmade Keychains</a></li>
-                <li><a href="index.html#category-crochet" class="nav-link">Crochet Bouquets</a></li>
-                <li><a href="index.html#category-accessories" class="nav-link">Cute Accessories</a></li>
-                <li><a href="index.html#category-personalized" class="nav-link">Personalized Gifts</a></li>
-                <li><a href="index.html#contact" class="nav-link">Contact</a></li>
+                <li><a href="#" class="active">Home</a></li>
+                <li><a href="#shop">Shop All</a></li>
+                <li><a href="#keychains">Handmade Keychains</a></li>
+                <li><a href="#crochet">Crochet Bouquets</a></li>
+                <li><a href="#accessories">Cute Accessories</a></li>
+                <li><a href="#personalized">Personalized Gifts</a></li>
+                <li><a href="#contact">Contact</a></li>
             </ul>
 
             <div class="nav-actions">
-                <button class="icon-btn search-btn" aria-label="Search">
-                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
-                </button>
-                <button class="icon-btn wishlist-btn" aria-label="Wishlist" id="wishlist-count-btn">
-                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 14c1.49-1.46 3-3.21 3-5.5 0-5.5-4.5-6-6-6M18 5.636c-.456.12-.748.247-1.033.404l-1.42 1.572c-.041.05-.052.121-.052.184 0 .274.223.5.5.5l.147.001L19 6.597l.353.391c.161.178.25.405.25.644 0 .274-.223.5-.5.5l-1.42-1.572c-.285-.157-.577-.284-1.033-.404z"></path><path d="M6.5 19.766V19c0-1.1.8-2 2-2h10c1.1 0 2 .9 2 2v.766c-1.333.378-2.667.756-4 1.133-1.333-.377-2.667-.755-4-1.133z"></path></svg>
-                    <span class="badge" id="wishlist-badge">0</span>
-                </button>
-                <button class="icon-btn cart-btn" aria-label="Shopping Cart" id="cart-count-btn">
-                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="21" r="1"></circle><circle cx="20" cy="21" r="1"></circle><path d="M1 1h4l2.64 10.55A2 2 0 0 0 9.64 16H22a1 1 0 0 0 1-1v-4a1 1 0 0 0-1-1h-2.64a1 1 0 0 0-1.106-.892L12 3H4a1 1 0 0 0-1 1v1a1 1 0 0 0 1 1z"></path></svg>
-                    <span class="badge" id="cart-badge">0</span>
-                </button>
-                <button class="mobile-menu-btn" aria-label="Toggle Menu">
-                    <span></span><span></span><span></span>
-                </button>
+                <a href="#" class="nav-icon" id="search-btn"><i class="fa-solid fa-magnifying-glass"></i></a>
+                <a href="#" class="nav-icon" id="wishlist-btn"><i class="fa-solid fa-heart"></i><span class="wishlist-count">0</span></a>
+                <a href="#" class="nav-icon cart-link" id="cart-btn"><i class="fa-solid fa-cart-shopping"></i><span class="cart-count">0</span></a>
             </div>
+
+            <button class="mobile-menu-btn" id="mobile-menu-btn">
+                <i class="fa-solid fa-bars"></i>
+            </button>
         </div>
     </nav>
 
     <!-- Search Overlay -->
     <div class="search-overlay" id="search-overlay">
-        <div class="search-content">
-            <button class="close-search" aria-label="Close Search">&times;</button>
-            <input type="text" id="search-input" placeholder="Search for handmade treasures..." autocomplete="off">
-            <div id="search-results" class="search-results"></div>
+        <div class="search-container">
+            <button class="close-search" id="close-search"><i class="fa-solid fa-times"></i></button>
+            <input type="text" id="search-input" placeholder="Search for handmade treasures...">
         </div>
     </div>
 
     <!-- Hero Section -->
     <section class="hero">
         <div class="hero-content">
-            <span class="hero-badge">New Collection Just Dropped ✨</span>
+            <span class="hero-badge">New Collection ✨</span>
             <h1>Little Things, Big Smiles ♡</h1>
-            <p class="hero-subtitle">Handmade with love, packed with magic, and made to make your day bloom!</p>
+            <p>Handmade with love, packed with magic, and made to make your day bloom!</p>
             <div class="hero-buttons">
-                <a href="#shop" class="btn btn-primary">Shop Now</a>
-                <a href="#categories" class="btn btn-outline">Explore Our Collection</a>
+                <a href="#shop" class="btn-primary">Shop Now</a>
+                <a href="#categories" class="btn-secondary">Explore Our Collection</a>
             </div>
         </div>
         <div class="hero-visual">
-            <div class="hero-decoration"></div>
-            <div class="product-showcase">
-                <div class="showcase-item item-1">
-                    <img src="images/products/keychain-1.svg" alt="Handmade Keychain">
-                    <div class="showcase-badge">Best Seller</div>
-                </div>
-                <div class="showcase-item item-2">
-                    <img src="images/products/crochet-1.svg" alt="Crochet Bouquet">
-                </div>
-                <div class="showcase-item item-3">
-                    <img src="images/products/giftbox-1.svg" alt="Gift Box">
-                </div>
+            <div class="hero-image hero-image-1">
+                <img src="images/products/keychain-1.svg" alt="Handmade Keychain">
+            </div>
+            <div class="hero-image hero-image-2">
+                <img src="images/products/crochet-1.svg" alt="Crochet Bouquet">
+            </div>
+            <div class="hero-image hero-image-3">
+                <img src="images/products/giftbox-1.svg" alt="Gift Box">
             </div>
         </div>
     </section>
@@ -91,251 +79,207 @@
     <!-- Categories Section -->
     <section class="categories" id="categories">
         <div class="section-header">
-            <h2 class="section-title">Shop By Category</h2>
-            <p class="section-subtitle">Find your perfect handmade treasure</p>
+            <h2>Shop By Category</h2>
+            <p>Find your perfect handmade treasure</p>
         </div>
-        <div class="category-grid">
-            <div class="category-card" data-category="Handmade Keychains">
-                <div class="category-image">
-                    <img src="images/categories/keychains.svg" alt="Handmade Keychains">
-                    <div class="category-overlay">
-                        <span class="category-count">12 items</span>
-                    </div>
-                </div>
+        <div class="categories-grid">
+            <a href="#shop?category=keychains" class="category-card" data-category="keychains">
+                <img src="images/categories/keychains.svg" alt="Handmade Keychains">
                 <div class="category-info">
                     <span class="category-icon">🎀</span>
                     <h3>Handmade Keychains</h3>
-                    <p>Cute resin and beaded keychains</p>
+                    <span class="product-count">12 items</span>
                 </div>
-            </div>
-            <div class="category-card" data-category="Crochet Bouquets">
-                <div class="category-image">
-                    <img src="images/categories/crochet.svg" alt="Crochet Bouquets">
-                    <div class="category-overlay">
-                        <span class="category-count">8 items</span>
-                    </div>
-                </div>
+            </a>
+            <a href="#shop?category=crochet" class="category-card" data-category="crochet">
+                <img src="images/categories/crochet.svg" alt="Crochet Bouquets">
                 <div class="category-info">
                     <span class="category-icon">🌷</span>
                     <h3>Crochet Bouquets</h3>
-                    <p>Everlasting hand-crocheted flowers</p>
+                    <span class="product-count">8 items</span>
                 </div>
-            </div>
-            <div class="category-card" data-category="Cute Plushies">
-                <div class="category-image">
-                    <img src="images/categories/plushies.svg" alt="Cute Plushies">
-                    <div class="category-overlay">
-                        <span class="category_count">6 items</span>
-                    </div>
-                </div>
+            </a>
+            <a href="#shop?category=plushies" class="category-card" data-category="plushies">
+                <img src="images/categories/plushies.svg" alt="Cute Plushies">
                 <div class="category-info">
                     <span class="category-icon">🧸</span>
                     <h3>Cute Plushies</h3>
-                    <p>Soft, squishy, and adorable companions</p>
+                    <span class="product-count">10 items</span>
                 </div>
-            </div>
-            <div class="category-card" data-category="Personalized Gifts">
-                <div class="category-image">
-                    <img src="images/categories/personalized.svg" alt="Personalized Gifts">
-                    <div class="category-overlay">
-                        <span class="category-count">10 items</span>
-                    </div>
-                </div>
+            </a>
+            <a href="#shop?category=personalized" class="category-card" data-category="personalized">
+                <img src="images/categories/personalized.svg" alt="Personalized Gifts">
                 <div class="category-info">
                     <span class="category-icon">💗</span>
                     <h3>Personalized Gifts</h3>
-                    <p>Custom names, messages &amp; colors</p>
+                    <span class="product-count">15 items</span>
                 </div>
-            </div>
-            <div class="category-card" data-category="Aesthetic Accessories">
-                <div class="category-image">
-                    <img src="images/categories/accessories.svg" alt="Aesthetic Accessories">
-                    <div class="category-overlay">
-                        <span class="category-count">15 items</span>
-                    </div>
-                </div>
+            </a>
+            <a href="#shop?category=accessories" class="category-card" data-category="accessories">
+                <img src="images/categories/accessories.svg" alt="Aesthetic Accessories">
                 <div class="category-info">
                     <span class="category-icon">✨</span>
                     <h3>Aesthetic Accessories</h3>
-                    <p>Hair clips, jewelry &amp; dreamy trinkets</p>
+                    <span class="product-count">9 items</span>
                 </div>
-            </div>
-            <div class="category-card" data-category="Gift Hampers">
-                <div class="category-image">
-                    <img src="images/categories/hampers.svg" alt="Gift Hampers">
-                    <div class="category-overlay">
-                        <span class="category-count">5 items</span>
-                    </div>
-                </div>
+            </a>
+            <a href="#shop?category=hampers" class="category-card" data-category="hampers">
+                <img src="images/categories/hampers.svg" alt="Gift Hampers">
                 <div class="category-info">
                     <span class="category-icon">🎁</span>
                     <h3>Gift Hampers</h3>
-                    <p>Curated bundles for every occasion</p>
+                    <span class="product-count">6 items</span>
                 </div>
-            </div>
-            <div class="category-card" data-category="Mini Flower Bouquets">
-                <div class="category-image">
-                    <img src="images/categories/minibouquets.svg" alt="Mini Flower Bouquets">
-                    <div class="category-overlay">
-                        <span class="category-count">7 items</span>
-                    </div>
-                </div>
+            </a>
+            <a href="#shop?category=minibouquets" class="category-card" data-category="minibouquets">
+                <img src="images/categories/minibouquets.svg" alt="Mini Flower Bouquets">
                 <div class="category-info">
                     <span class="category-icon">💐</span>
                     <h3>Mini Flower Bouquets</h3>
-                    <p>Tiny blooms with big charm</p>
+                    <span class="product-count">7 items</span>
                 </div>
-            </div>
-            <div class="category-card" data-category="Resin Art & Crafts">
-                <div class="category-image">
-                    <img src="images/categories/resin.svg" alt="Resin Art & Crafts">
-                    <div class="category-overlay">
-                        <span class="category-count">9 items</span>
-                    </div>
-                </div>
+            </a>
+            <a href="#shop?category=resin" class="category-card" data-category="resin">
+                <img src="images/categories/resin.svg" alt="Resin Art & Crafts">
                 <div class="category-info">
                     <span class="category-icon">🦋</span>
-                    <h3>Resin Art &amp; Crafts</h3>
-                    <p>Glossy, colorful handmade art</p>
+                    <h3>Resin Art & Crafts</h3>
+                    <span class="product-count">5 items</span>
                 </div>
-            </div>
+            </a>
         </div>
     </section>
 
-    <!-- Bestsellers Section -->
-    <section class="bestsellers" id="shop">
+    <!-- Shop All / Products Section -->
+    <section class="shop-section" id="shop">
         <div class="section-header">
-            <h2 class="section-title">Bestsellers</h2>
-            <p class="section-subtitle">Customer favorites that sell out fast</p>
-            <a href="index.html#shop" class="view-all">View All →</a>
+            <h2>Bestsellers</h2>
+            <p>Our most loved handmade creations</p>
         </div>
-        <div class="product-grid" id="product-grid">
+
+        <!-- Filters -->
+        <div class="product-filters">
+            <button class="filter-btn active" data-filter="all">All Products</button>
+            <button class="filter-btn" data-filter="keychains">Keychains</button>
+            <button class="filter-btn" data-filter="crochet">Crochet</button>
+            <button class="filter-btn" data-filter="plushies">Plushies</button>
+            <button class="filter-btn" data-filter="personalized">Personalized</button>
+            <button class="filter-btn" data-filter="accessories">Accessories</button>
+        </div>
+
+        <!-- Product Grid -->
+        <div class="products-grid" id="products-grid">
             <!-- Products injected by JS -->
         </div>
     </section>
 
-    <!-- Why ShopBloomies -->
+    <!-- Why ShopBloomies Section -->
     <section class="why-us">
-        <div class="section-header">
-            <h2 class="section-title">Why ShopBloomies?</h2>
-            <p class="section-subtitle">Because every little detail matters</p>
-        </div>
-        <div class="features-grid">
-            <div class="feature-card">
-                <div class="feature-icon">🤍</div>
-                <h3>Handmade with Love</h3>
-                <p>Each piece is crafted by hand with care and attention.</p>
+        <div class="container">
+            <div class="section-header">
+                <h2>Why ShopBloomies?</h2>
+                <p>Little details that make us special</p>
             </div>
-            <div class="feature-card">
-                <div class="feature-icon">🎨</div>
-                <h3>Unique &amp; Creative Designs</h3>
-                <p>One-of-a-kind designs you won't find anywhere else.</p>
-            </div>
-            <div class="feature-card">
-                <div class="feature-icon">🎀</div>
-                <h3>Beautiful Gift Packaging</h3>
-                <p>Every order arrives wrapped like a present.</p>
-            </div>
-            <div class="feature-card">
-                <div class="feature-icon">✨</div>
-                <h3>Made Just for You</h3>
-                <p>Personalized touches to make it truly special.</p>
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="feature-icon">🤍</div>
+                    <h3>Handmade with Love</h3>
+                    <p>Every piece is crafted by hand with care and attention to detail.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">✨</div>
+                    <h3>Unique & Creative Designs</h3>
+                    <p>One-of-a-kind designs you won't find anywhere else.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">🎀</div>
+                    <h3>Beautiful Gift Packaging</h3>
+                    <p>Every order arrives wrapped like a present, ready to gift.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">💌</div>
+                    <h3>Made Just for You</h3>
+                    <p>Personalization options to make your gift truly special.</p>
+                </div>
             </div>
         </div>
     </section>
 
     <!-- Personalized Gifts Section -->
-    <section class="personalization" id="category-personalized">
-        <div class="section-header">
-            <h2 class="section-title">Personalize Your Gift</h2>
-            <p class="section-subtitle">Make it uniquely yours with custom details</p>
-        </div>
-        <div class="personalize-container">
-            <div class="personalize-form">
-                <div class="form-group">
-                    <label>Choose Keychain Color</label>
-                    <div class="color-options">
-                        <button class="color-option selected" data-color="#ffd1dc" style="background-color: #ffd1dc"></button>
-                        <button class="color-option" data-color="#e6e6fa" style="background-color: #e6e6fa"></button>
-                        <button class="color-option" data-color="#ffe4e1" style="background-color: #ffe4e1"></button>
-                        <button class="color-option" data-color="#f0e68c" style="background-color: #f0e68c"></button>
-                        <button class="color-option" data-color="#d8bfd8" style="background-color: #d8bfd8"></button>
-                    </div>
-                </div>
-                <div class="form-group">
-                    <label>Add Name or Initials</label>
-                    <input type="text" id="personalize-name" placeholder="e.g. Aisha" maxlength="12">
-                </div>
-                <div class="form-group">
-                    <label>Personal Message</label>
-                    <textarea id="personalize-message" placeholder="Write a sweet note..."></textarea>
-                </div>
-                <div class="form-group">
-                    <label>Quantity</label>
-                    <input type="number" id="personalize-qty" value="1" min="1">
-                </div>
-                <button class="btn btn-primary btn-full" id="add-personalized">Add Personalized to Cart</button>
+    <section class="personalized-section" id="personalized">
+        <div class="container">
+            <div class="section-header">
+                <h2>Personalize Your Gift</h2>
+                <p>Make it uniquely yours with names, colors, and messages</p>
             </div>
-            <div class="personalize-preview">
-                <div class="preview-card">
-                    <div class="preview-keychain" id="preview-keychain" style="background: #ffd1dc"></div>
-                    <div class="preview-name" id="preview-name">Aisha</div>
-                    <div class="preview-message" id="preview-message"></div>
+            <div class="personalize-options">
+                <div class="option-card">
+                    <h3>🎀 Custom Keychains</h3>
+                    <p>Choose colors, add names or initials</p>
+                </div>
+                <div class="option-card">
+                    <h3>💌 Personal Messages</h3>
+                    <p>Add a handwritten note with your order</p>
+                </div>
+                <div class="option-card">
+                    <h3>🎨 Color Choices</h3>
+                    <p>Pick from our pastel palette</p>
                 </div>
             </div>
         </div>
     </section>
 
     <!-- Instagram Gallery -->
-    <section class="gallery">
-        <div class="section-header">
-            <h2 class="section-title">Instagram Inspiration</h2>
-            <p class="section-subtitle">Follow us @shopbloomies.pk</p>
-        </div>
-        <div class="gallery-grid">
-            <div class="gallery-item"><img src="images/gallery/1.svg" alt="Handmade packaging"></div>
-            <div class="gallery-item"><img src="images/gallery/2.svg" alt="Crochet bouquet"></div>
-            <div class="gallery-item"><img src="images/gallery/3.svg" alt="Keychain display"></div>
-            <div class="gallery-item"><img src="images/gallery/4.svg" alt="Gift hamper"></div>
-            <div class="gallery-item"><img src="images/gallery/5.svg" alt="Customer unboxing"></div>
-            <div class="gallery-item"><img src="images/gallery/6.svg" alt="Resin art"></div>
-            <div class="gallery-item"><img src="images/gallery/7.svg" alt="Plushie collection"></div>
-            <div class="gallery-item"><img src="images/gallery/8.svg" alt="Aesthetic flatlay"></div>
-        </div>
-        <div class="gallery-cta">
-            <a href="https://instagram.com/shopbloomies.pk" target="_blank" class="btn btn-outline">Follow on Instagram</a>
+    <section class="gallery" id="gallery">
+        <div class="container">
+            <div class="section-header">
+                <h2>Bloomies Moments</h2>
+                <p>Customer loves and aesthetic packaging</p>
+            </div>
+            <div class="gallery-grid">
+                <div class="gallery-item"><img src="images/gallery/1.svg" alt="Gallery 1"></div>
+                <div class="gallery-item"><img src="images/gallery/2.svg" alt="Gallery 2"></div>
+                <div class="gallery-item"><img src="images/gallery/3.svg" alt="Gallery 3"></div>
+                <div class="gallery-item"><img src="images/gallery/4.svg" alt="Gallery 4"></div>
+                <div class="gallery-item"><img src="images/gallery/5.svg" alt="Gallery 5"></div>
+                <div class="gallery-item"><img src="images/gallery/6.svg" alt="Gallery 6"></div>
+                <div class="gallery-item"><img src="images/gallery/7.svg" alt="Gallery 7"></div>
+                <div class="gallery-item"><img src="images/gallery/8.svg" alt="Gallery 8"></div>
+            </div>
         </div>
     </section>
 
     <!-- Customer Reviews -->
     <section class="reviews">
-        <div class="section-header">
-            <h2 class="section-title">Customer Love</h2>
-            <p class="section-subtitle">What our besties are saying</p>
-        </div>
-        <div class="reviews-slider">
-            <div class="review-card">
-                <div class="stars">★★★★★</div>
-                <p>"Absolutely obsessed with my crochet bouquet! It's even cuter in person and the packaging was so thoughtful."</p>
-                <div class="reviewer">
-                    <span class="reviewer-name">Ayesha K.</span>
-                    <span class="reviewer-location">Lahore, PK</span>
-                </div>
+        <div class="container">
+            <div class="section-header">
+                <h2>What Our Customers Say</h2>
+                <p>Love notes from our Bloomies besties</p>
             </div>
-            <div class="review-card">
-                <div class="stars">★★★★★</div>
-                <p>"The personalized keychain made my best friend cry happy tears. ShopBloomies is magic!"</p>
-                <div class="reviewer">
-                    <span class="reviewer-name">Fatima S.</span>
-                    <span class="reviewer-location">Karachi, PK</span>
+            <div class="reviews-grid">
+                <div class="review-card">
+                    <div class="stars">★★★★★</div>
+                    <p>"Absolutely adorable! The keychain is even cuter in person. Packaging was so pretty!"</p>
+                    <div class="reviewer">
+                        <span class="reviewer-name">Ayesha K.</span>
+                        <span class="reviewer-location">Karachi, PK</span>
+                    </div>
                 </div>
-            </div>
-            <div class="review-card">
-                <div class="stars">★★★★★</div>
-                <p>"Fast delivery, beautiful handmade items, and COD option made it so easy to order."</p>
-                <div class="reviewer">
-                    <span class="reviewer-name">Zara M.</span>
-                    <span class="reviewer-location">Islamabad, PK</span>
+                <div class="review-card">
+                    <div class="stars">★★★★★</div>
+                    <p>"The crochet bouquet is stunning. Best gift I've ever received. Highly recommend!"</p>
+                    <div class="reviewer">
+                        <span class="reviewer-name">Fatima S.</span>
+                        <span class="reviewer-location">Lahore, PK</span>
+                    </div>
+                </div>
+                <div class="review-card">
+                    <div class="stars">★★★★★</div>
+                    <p>"Personalized gift arrived perfectly. The attention to detail is amazing ♡"</p>
+                    <div class="reviewer">
+                        <span class="reviewer-name">Zara M.</span>
+                        <span class="reviewer-location">Islamabad, PK</span>
+                    </div>
                 </div>
             </div>
         </div>
@@ -345,90 +289,187 @@
     <section class="newsletter">
         <div class="newsletter-content">
             <h2>Stay in Bloom, Bestie! 🌷</h2>
-            <p>Join our bloom circle for new drops, exclusive discounts, and cute surprises.</p>
-            <form class="newsletter-form" id="newsletter-form">
-                <input type="email" placeholder="you@example.com" required>
-                <button type="submit" class="btn btn-primary">Subscribe</button>
+            <p>Join our newsletter for new drops, discounts, and cute surprises</p>
+            <form class="newsletter-form">
+                <input type="email" placeholder="Enter your email" required>
+                <button type="submit">Subscribe ✨</button>
             </form>
         </div>
     </section>
 
     <!-- Footer -->
-    <footer class="footer" id="contact">
+    <footer id="contact">
         <div class="footer-container">
             <div class="footer-brand">
-                <a href="index.html" class="footer-logo">ShopBloomies.pk</a>
-                <p class="footer-tagline">Handmade gifts with love, delivered to your doorstep ♡</p>
+                <h3>ShopBloomies.pk</h3>
+                <p>Handmade gifts with love, packed with magic ✨</p>
                 <div class="social-links">
-                    <a href="https://instagram.com/shopbloomies.pk" target="_blank" aria-label="Instagram">Instagram</a>
-                    <a href="https://tiktok.com/@shopbloomies.pk" target="_blank" aria-label="TikTok">TikTok</a>
-                    <a href="https://wa.me/923000000000" target="_blank" aria-label="WhatsApp">WhatsApp</a>
+                    <a href="#"><i class="fa-brands fa-instagram"></i></a>
+                    <a href="#"><i class="fa-brands fa-tiktok"></i></a>
+                    <a href="#"><i class="fa-brands fa-whatsapp"></i></a>
                 </div>
             </div>
             <div class="footer-links">
                 <div class="footer-link-group">
                     <h4>Shop</h4>
-                    <a href="index.html#shop">All Products</a>
-                    <a href="index.html#categories">Categories</a>
-                    <a href="index.html#category-personalized">Personalized Gifts</a>
+                    <a href="#shop">Shop All</a>
+                    <a href="#keychains">Handmade Keychains</a>
+                    <a href="#crochet">Crochet Bouquets</a>
+                    <a href="#accessories">Cute Accessories</a>
+                    <a href="#personalized">Personalized Gifts</a>
                 </div>
                 <div class="footer-link-group">
-                    <h4>Support</h4>
-                    <a href="index.html#contact">Contact Us</a>
-                    <a href="#">FAQs</a>
+                    <h4>Policies</h4>
                     <a href="#">Shipping Policy</a>
                     <a href="#">Return Policy</a>
+                    <a href="#">FAQs</a>
+                    <a href="#">Privacy Policy</a>
+                    <a href="#">Terms of Service</a>
                 </div>
-            </div>
-            <div class="footer-contact">
-                <h4>Contact</h4>
-                <p>📍 Lahore, Pakistan</p>
-                <p>📧 hello@shopbloomies.pk</p>
-                <p>📱 +92 300 0000000</p>
-                <p>💳 Cash on Delivery available</p>
+                <div class="footer-link-group">
+                    <h4>Contact</h4>
+                    <a href="mailto:hello@shopbloomies.pk">hello@shopbloomies.pk</a>
+                    <a href="https://wa.me/923000000000">WhatsApp: +92 300 0000000</a>
+                    <a href="#">Karachi, Pakistan</a>
+                </div>
             </div>
         </div>
         <div class="footer-bottom">
-            <p>&copy; 2024 ShopBloomies.pk. All rights reserved. Made with 🤍 in Pakistan.</p>
+            <p>&copy; 2024 ShopBloomies.pk. All rights reserved. Made with ♡ in Pakistan</p>
         </div>
     </footer>
 
-    <!-- Cart Drawer -->
-    <div class="cart-overlay" id="cart-overlay"></div>
-    <div class="cart-drawer" id="cart-drawer">
-        <div class="cart-header">
-            <h3>Your Shopping Bag</h3>
-            <button class="close-cart" id="close-cart" aria-label="Close Cart">&times;</button>
-        </div>
-        <div class="cart-items" id="cart-items">
-            <!-- Cart items injected by JS -->
-        </div>
-        <div class="cart-footer">
-            <div class="cart-summary">
-                <div class="summary-row">
-                    <span>Subtotal</span>
-                    <span id="cart-subtotal">PKR 0</span>
+    <!-- Cart Modal -->
+    <div class="cart-modal" id="cart-modal">
+        <div class="cart-modal-overlay" id="cart-overlay"></div>
+        <div class="cart-modal-content">
+            <div class="cart-header">
+                <h2>Your Cart 🛍️</h2>
+                <button class="close-cart" id="close-cart">&times;</button>
+            </div>
+            <div class="cart-body">
+                <div class="cart-items" id="cart-items">
+                    <!-- Cart items injected by JS -->
                 </div>
-                <div class="summary-row">
-                    <span>Shipping</span>
-                    <span id="cart-shipping">Free</span>
-                </div>
-                <div class="summary-row total">
-                    <span>Total</span>
-                    <span id="cart-total">PKR 0</span>
+                <div class="cart-empty" id="cart-empty" style="display:none;">
+                    <p>Your cart is empty 🛒</p>
+                    <p>Start adding some Bloomies treasures!</p>
                 </div>
             </div>
-            <div class="cart-actions">
-                <button class="btn btn-outline btn-full" id="continue-shopping">Continue Shopping</button>
-                <button class="btn btn-primary btn-full" id="checkout-btn">Checkout</button>
+            <div class="cart-footer">
+                <div class="cart-total">
+                    <span>Total:</span>
+                    <span id="cart-total">PKR 0</span>
+                </div>
+                <button class="btn-checkout" id="checkout-btn">Checkout</button>
             </div>
         </div>
     </div>
 
-    <!-- Toast Notification -->
-    <div class="toast" id="toast">
-        <div class="toast-content">
-            <span id="toast-message">Item added to cart!</span>
+    <!-- Notification -->
+    <div class="notification" id="notification">
+        <span id="notification-message">Item added to cart!</span>
+    </div>
+
+    <!-- Product Detail Modal -->
+    <div class="product-modal" id="product-modal">
+        <div class="product-modal-overlay" id="product-overlay"></div>
+        <div class="product-modal-content">
+            <button class="close-product" id="close-product">&times;</button>
+            <div class="product-detail-body">
+                <div class="product-detail-images">
+                    <div class="main-image" id="product-main-image">
+                        <!-- Main product image -->
+                    </div>
+                    <div class="thumbnail-list" id="product-thumbnails">
+                        <!-- Thumbnails -->
+                    </div>
+                </div>
+                <div class="product-detail-info">
+                    <h2 id="product-detail-name">Product Name</h2>
+                    <div class="product-detail-price" id="product-detail-price">PKR 0</div>
+                    <div class="product-detail-desc" id="product-detail-desc">Description</div>
+                    
+                    <div class="product-variants">
+                        <h4>Choose Color</h4>
+                        <div class="color-options" id="product-colors">
+                            <!-- Color options -->
+                        </div>
+                    </div>
+                    
+                    <div class="product-quantity">
+                        <label>Quantity</label>
+                        <div class="qty-controls">
+                            <button class="qty-btn" id="product-qty-minus">-</button>
+                            <input type="number" id="product-qty" value="1" min="1">
+                            <button class="qty-btn" id="product-qty-plus">+</button>
+                        </div>
+                    </div>
+                    
+                    <button class="btn-add-to-cart" id="product-add-to-cart">Add to Cart</button>
+                    <button class="btn-whatsapp" id="product-whatsapp">Order on WhatsApp</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Checkout Page Modal (inline for single-page feel) -->
+    <div class="checkout-modal" id="checkout-modal">
+        <div class="checkout-modal-overlay" id="checkout-overlay"></div>
+        <div class="checkout-modal-content">
+            <div class="checkout-header">
+                <h2>Checkout 🌸</h2>
+                <button class="close-checkout" id="close-checkout">&times;</button>
+            </div>
+            <div class="checkout-body">
+                <form id="checkout-form">
+                    <div class="checkout-form-group">
+                        <label>Full Name</label>
+                        <input type="text" name="name" required placeholder="Enter your name">
+                    </div>
+                    <div class="checkout-form-group">
+                        <label>Phone Number</label>
+                        <input type="tel" name="phone" required placeholder="+92 3XX XXX XXXX">
+                    </div>
+                    <div class="checkout-form-group">
+                        <label>Address</label>
+                        <textarea name="address" required placeholder="Enter your delivery address"></textarea>
+                    </div>
+                    <div class="checkout-form-group">
+                        <label>City</label>
+                        <input type="text" name="city" required placeholder="e.g. Karachi, Lahore">
+                    </div>
+                    
+                    <div class="payment-options">
+                        <h4>Payment Method</h4>
+                        <div class="payment-option">
+                            <input type="radio" name="payment" id="payment-cod" value="cod" checked>
+                            <label for="payment-cod">
+                                <i class="fa-solid fa-money-bill-wave"></i> Cash on Delivery
+                            </label>
+                        </div>
+                        <div class="payment-option">
+                            <input type="radio" name="payment" id="payment-online" value="online">
+                            <label for="payment-online">
+                                <i class="fa-solid fa-credit-card"></i> Online Payment (JazzCash / EasyPaisa)
+                            </label>
+                        </div>
+                    </div>
+                    
+                    <button type="submit" class="btn-place-order" id="cod-btn">Place Order (Cash on Delivery)</button>
+                    <button type="button" class="btn-online" id="online-btn">Pay Online</button>
+                    <button type="button" class="btn-whatsapp" id="whatsapp-btn">Order via WhatsApp</button>
+                </form>
+            </div>
+            <div class="checkout-footer">
+                <div class="checkout-items" id="checkout-items">
+                    <!-- Items injected by JS -->
+                </div>
+                <div class="checkout-total">
+                    <span>Total:</span>
+                    <span id="checkout-total">PKR 0</span>
+                </div>
+            </div>
         </div>
     </div>
 

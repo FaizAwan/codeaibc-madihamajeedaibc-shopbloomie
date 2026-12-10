@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Checkout | ShopBloomies.pk</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Quicksand:wght@400;500;600;700&family=Dancing+Script:wght@500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+
+    <div class="announcement-bar">
+        <span>🎀 A Little Happiness Delivered to Your Doorstep ♡</span>
+    </div>
+
+    <nav class="navbar">
+        <div class="nav-container">
+            <a href="index.html" class="logo">ShopBloomies.pk</a>
+            <div class="nav-actions">
+                <a href="index.html#cart" class="nav-icon cart-link" id="cart-btn"><i class="fa-solid fa-cart-shopping"></i><span class="cart-count">0</span></a>
+            </div>
+        </div>
+    </nav>
+
+    <section class="checkout-page">
+        <div class="container">
+            <div class="checkout-back">
+                <a href="index.html#shop">&larr; Continue Shopping</a>
+            </div>
+
+            <div class="checkout-layout">
+                <div class="checkout-form-section">
+                    <h2>Checkout 🌸</h2>
+                    <form id="checkout-form">
+                        <div class="form-group">
+                            <label>Full Name</label>
+                            <input type="text" name="name" required placeholder="Enter your name">
+                        </div>
+                        <div class="form-group">
+                            <label>Phone Number</label>
+                            <input type="tel" name="phone" required placeholder="+92 3XX XXX XXXX">
+                        </div>
+                        <div class="form-group">
+                            <label>Address</label>
+                            <textarea name="address" required placeholder="Enter your delivery address"></textarea>
+                        </div>
+                        <div class="form-group">
+                            <label>City</label>
+                            <input type="text" name="city" required placeholder="e.g. Karachi, Lahore">
+                        </div>
+
+                        <div class="payment-section">
+                            <h4>Payment Method</h4>
+                            <div class="payment-option">
+                                <input type="radio" name="payment" id="payment-cod" value="cod" checked>
+                                <label for="payment-cod">
+                                    <i class="fa-solid fa-money-bill-wave"></i> Cash on Delivery
+                                </label>
+                            </div>
+                            <div class="payment-option">
+                                <input type="radio" name="payment" id="payment-online" value="online">
+                                <label for="payment-online">
+                                    <i class="fa-solid fa-credit-card"></i> Online Payment (JazzCash / EasyPaisa)
+                                </label>
+                            </div>
+                        </div>
+
+                        <button type="submit" class="btn-place-order">Place Order</button>
+                        <button type="button" class="btn-whatsapp" id="whatsapp-checkout">Order via WhatsApp</button>
+                    </form>
+                </div>
+
+                <div class="checkout-summary">
+                    <div class="order-summary">
+                        <h3>Order Summary</h3>
+                        <div id="checkout-items">
+                            <!-- Items injected by JS -->
+                        </div>
+                        <div class="summary-total">
+                            <span>Total:</span>
+                            <span id="checkout-total">PKR 0</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="footer-container">
+            <div class="footer-brand">
+                <h3>ShopBloomies.pk</h3>
+                <p>Handmade gifts with love, packed with magic ✨</p>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2024 ShopBloomies.pk. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script src="js/app.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            updateCartCount();
+            renderCheckoutItems();
+
+            const form = document.getElementById('checkout-form');
+            const whatsappBtn = document.getElementById('whatsapp-checkout');
+
+            form.addEventListener('submit', function(e) {
+                e.preventDefault();
+                const formData = new FormData(form);
+                const name = formData.get('name');
+                const phone = formData.get('phone');
+                const address = formData.get('address');
+                const city = formData.get('city');
+                const payment = formData.get('payment');
+
+                let msg = `New Order from ShopBloomies.pk\n`;
+                msg += `Name: ${name}\nPhone: ${phone}\nAddress: ${address}, ${city}\nPayment: ${payment}\n\n`;
+                msg += `Items:\n`;
+                cart.forEach(item => {
+                    const product = products.find(p => p.id === item.id);
+                    msg += `- ${product.name} x${item.qty} = PKR ${product.price * item.qty}\n`;
+                });
+                msg += `\nTotal: PKR ${getCartTotal()}`;
+
+                if (payment === 'cod') {
+                    showNotification('Order placed! Redirecting to WhatsApp...');
+                    setTimeout(() => {
+                        window.open(`https://wa.me/923000000000?text=${encodeURIComponent(msg)}`, '_blank');
+                    }, 1000);
+                } else {
+                    showNotification('Online payment initiated. Please complete payment via JazzCash/EasyPaisa.');
+                }
+            });
+
+            whatsappBtn.addEventListener('click', function() {
+                let msg = `Hi ShopBloomies! I want to order:\n`;
+                cart.forEach(item => {
+                    const product = products.find(p => p.id === item.id);
+                    msg += `- ${product.name} x${item.qty} = PKR ${product.price * item.qty}\n`;
+                });
+                msg += `\nTotal: PKR ${getCartTotal()}`;
+                window.open(`https://wa.me/923000000000?text=${encodeURIComponent(msg)}`, '_blank');
+            });
+        });
+    </script>
+</body>
+</html>
