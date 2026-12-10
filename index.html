@@ -1,50 +1,141 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>CodeAIBC Studio</title>
-<style>
-  * { box-sizing: border-box; margin: 0; padding: 0; }
-  body { font-family: system-ui, -apple-system, sans-serif; padding: 2rem; background: #f5f5f7; color: #111; }
-  h1 { margin-bottom: 1rem; font-size: 1.5rem; }
-  .card { background: #fff; border-radius: 12px; padding: 1.5rem; box-shadow: 0 2px 8px rgba(0,0,0,0.1); max-width: 600px; }
-  .status { margin-top: 1rem; padding: 0.75rem; border-radius: 6px; font-size: 0.9rem; }
-  .ok { background: #e6f4ea; color: #1e7e34; border: 1px solid #a3d9a5; }
-  .err { background: #fdecea; color: #c53030; border: 1px solid #f5a6a3; }
-</style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ShopBloomie.pk | Little Things, Big Smiles ♡</title>
+  <meta name="description" content="Handmade gifts, crochet bouquets, keychains and personalized gifts in Pakistan. Cash on Delivery available.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
-<div class="card">
-  <h1>CodeAIBC Studio</h1>
-  <p id="msg">Loading…</p>
-  <div id="status" class="status"></div>
-</div>
-<script>
-(async function () {
-  const msg = document.getElementById('msg');
-  const status = document.getElementById('status');
+  <header class="header">
+    <div class="container header-inner">
+      <a href="index.html" class="logo">ShopBloomie.pk</a>
+      <nav class="nav">
+        <a href="index.html">Home</a>
+        <a href="collections.html">Shop</a>
+        <a href="about.html">About</a>
+        <a href="contact.html">Contact</a>
+      </nav>
+      <div class="header-actions">
+        <a href="cart.html" class="icon-btn" aria-label="Cart">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="21" r="1"></circle><circle cx="20" cy="21" r="1"></circle><path d="M1 1h4l2.66 12.172a2 2 0 0 0 1.945 1.828h15.764a1 1 0 0 0 0.966-1.197l-1.324-6.268a2 2 0 0 0-1.808-1.616l-4.244-1.8a4 4 0 0 1-7.866 0l-1.944-.843M15 7h2a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2H9a2 2 0 0 1-2-2V9a2 2 0 0 1 2-2z"></path></svg>
+          <span class="cart-count" id="cart-count">0</span>
+        </a>
+        <a href="wishlist.html" class="icon-btn" aria-label="Wishlist">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"></path></svg>
+          <span class="wish-count" id="wish-count">0</span>
+        </a>
+        <button class="mobile-menu-btn" aria-label="Menu">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+    <div class="mobile-menu" id="mobile-menu">
+      <a href="index.html">Home</a>
+      <a href="collections.html">Shop</a>
+      <a href="about.html">About</a>
+      <a href="contact.html">Contact</a>
+      <a href="cart.html">Cart</a>
+      <a href="wishlist.html">Wishlist</a>
+    </div>
+  </header>
 
-  try {
-    // Example async operation that always resolves.
-    // Previously this could reject with "Not found" and was never caught,
-    // producing "Unhandled promise: Not found."
-    const response = await fetch('./data.json', { cache: 'no-store' });
+  <section class="hero">
+    <div class="container hero-inner">
+      <div class="hero-text">
+        <span class="hero-badge">Handmade with Love in Pakistan</span>
+        <h1>Little Things, Big Smiles <span class="heart">♡</span></h1>
+        <p>Aesthetic handmade gifts, crochet bouquets, keychains and personalized treasures. Cash on Delivery available across Pakistan.</p>
+        <div class="hero-actions">
+          <a href="collections.html" class="btn btn-primary">Shop Now</a>
+          <a href="https://wa.me/923000000000" class="btn btn-outline" target="_blank">Order on WhatsApp</a>
+        </div>
+      </div>
+      <div class="hero-image">
+        <img src="https://images.unsplash.com/photo-1607082348822-079e97a3c3e7?w=900&q=80" alt="Aesthetic handmade gift arrangement">
+      </div>
+    </div>
+  </section>
 
-    if (!response.ok) {
-      throw new Error('Not found');
-    }
+  <section class="categories section">
+    <div class="container">
+      <h2 class="section-title">Shop by Category</h2>
+      <div class="category-grid" id="category-grid">
+        <!-- Populated by JS -->
+      </div>
+    </div>
+  </section>
 
-    const data = await response.json();
-    msg.textContent = 'Ready — ' + (data.message || 'data loaded');
-    status.textContent = 'Status: OK';
-    status.className = 'status ok';
-  } catch (err) {
-    msg.textContent = 'Demo mode (API unavailable)';
-    status.textContent = 'Status: ' + err.message;
-    status.className = 'status err';
-  }
-})();
-</script>
+  <section class="featured section">
+    <div class="container">
+      <h2 class="section-title">Featured Favorites</h2>
+      <div class="product-grid" id="featured-grid">
+        <!-- Populated by JS -->
+      </div>
+    </div>
+  </section>
+
+  <section class="reviews section bg-soft">
+    <div class="container">
+      <h2 class="section-title">Customer Love</h2>
+      <div class="review-grid" id="review-grid">
+        <div class="review-card">
+          <div class="stars">★★★★★</div>
+          <p>"Absolutely adorable! The crochet roses look so real and never wilt. Best gift I've sent this year."</p>
+          <p class="reviewer">— Aisha, Lahore</p>
+        </div>
+        <div class="review-card">
+          <div class="stars">★★★★★</div>
+          <p>"The packaging was so aesthetic and the keychain is even cuter in person. Highly recommend ShopBloomie!"</p>
+          <p class="reviewer">— Fatima, Karachi</p>
+        </div>
+        <div class="review-card">
+          <div class="stars">★★★★★</div>
+          <p>"Ordered a personalized mug for my best friend. She loved it. Cash on delivery made it so easy."</p>
+          <p class="reviewer">— Zara, Islamabad</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <a href="index.html" class="logo">ShopBloomie.pk</a>
+        <p>Handmade gifts made with love. Aesthetic, premium and delivered to your doorstep across Pakistan.</p>
+      </div>
+      <div class="footer-links">
+        <div>
+          <h4>Shop</h4>
+          <a href="collections.html">All Products</a>
+          <a href="collections.html">Keychains</a>
+          <a href="collections.html">Bouquets</a>
+          <a href="collections.html">Hampers</a>
+        </div>
+        <div>
+          <h4>Support</h4>
+          <a href="about.html">About Us</a>
+          <a href="contact.html">Contact Us</a>
+          <a href="#">Cash on Delivery</a>
+          <a href="#">Order Tracking</a>
+        </div>
+        <div>
+          <h4>Follow Us</h4>
+          <a href="https://instagram.com/shopbloomie.pk" target="_blank">Instagram</a>
+          <a href="https://facebook.com/ShopBloomie.pk" target="_blank">Facebook</a>
+          <a href="https://wa.me/923000000000" target="_blank">WhatsApp</a>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <div class="container">© 2024 ShopBloomie.pk. All rights reserved.</div>
+    </div>
+  </footer>
+
+  <script src="js/app.js"></script>
 </body>
 </html>

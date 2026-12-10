@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Product | ShopBloomie.pk</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="header">
+    <div class="container header-inner">
+      <a href="index.html" class="logo">ShopBloomie.pk</a>
+      <nav class="nav">
+        <a href="index.html">Home</a>
+        <a href="collections.html">Shop</a>
+        <a href="about.html">About</a>
+        <a href="contact.html">Contact</a>
+      </nav>
+      <div class="header-actions">
+        <a href="cart.html" class="icon-btn" aria-label="Cart">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="21" r="1"></circle><circle cx="20" cy="21" r="1"></circle><path d="M1 1h4l2.66 12.172a2 2 0 0 0 1.945 1.828h15.764a1 1 0 0 0 0.966-1.197l-1.324-6.268a2 2 0 0 0-1.808-1.616l-4.244-1.8a4 4 0 0 1-7.866 0l-1.944-.843M15 7h2a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2H9a2 2 0 0 1-2-2V9a2 2 0 0 1 2-2z"></path></svg>
+          <span class="cart-count" id="cart-count">0</span>
+        </a>
+        <a href="wishlist.html" class="icon-btn" aria-label="Wishlist">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"></path></svg>
+          <span class="wish-count" id="wish-count">0</span>
+        </a>
+        <button class="mobile-menu-btn" aria-label="Menu">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+    <div class="mobile-menu" id="mobile-menu">
+      <a href="index.html">Home</a>
+      <a href="collections.html">Shop</a>
+      <a href="about.html">About</a>
+      <a href="contact.html">Contact</a>
+      <a href="cart.html">Cart</a>
+      <a href="wishlist.html">Wishlist</a>
+    </div>
+  </header>
+
+  <section class="product-page section">
+    <div class="container">
+      <a href="collections.html" class="back-link">← Back to Shop</a>
+      <div class="product-layout">
+        <div class="product-gallery">
+          <div class="main-image">
+            <img id="main-img" src="" alt="">
+          </div>
+          <div class="thumb-list" id="thumb-list"></div>
+        </div>
+        <div class="product-info">
+          <span class="product-category" id="prod-category"></span>
+          <h1 id="prod-name"></h1>
+          <div class="price-row">
+            <span class="price" id="prod-price"></span>
+          </div>
+          <p id="prod-desc"></p>
+          <div class="stock-badge" id="prod-stock"></div>
+          <div class="product-actions">
+            <input type="number" id="prod-qty" value="1" min="1">
+            <button id="add-to-cart" class="btn btn-primary btn-large">Add to Cart</button>
+            <button id="buy-now" class="btn btn-outline btn-large">Buy Now</button>
+            <button id="toggle-wishlist" class="btn wish-btn">♡ Wishlist</button>
+          </div>
+          <div class="product-details">
+            <h3>Details</h3>
+            <p id="prod-details"></p>
+          </div>
+          <div class="whatsapp-note">
+            <p>Prefer to order via WhatsApp? <a href="#" id="prod-whatsapp" target="_blank">Chat with us</a></p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <a href="index.html" class="logo">ShopBloomie.pk</a>
+        <p>Handmade gifts made with love. Aesthetic, premium and delivered to your doorstep across Pakistan.</p>
+      </div>
+      <div class="footer-links">
+        <div>
+          <h4>Shop</h4>
+          <a href="collections.html">All Products</a>
+          <a href="collections.html">Keychains</a>
+          <a href="collections.html">Bouquets</a>
+          <a href="collections.html">Hampers</a>
+        </div>
+        <div>
+          <h4>Support</h4>
+          <a href="about.html">About Us</a>
+          <a href="contact.html">Contact Us</a>
+          <a href="#">Cash on Delivery</a>
+          <a href="#">Order Tracking</a>
+        </div>
+        <div>
+          <h4>Follow Us</h4>
+          <a href="https://instagram.com/shopbloomie.pk" target="_blank">Instagram</a>
+          <a href="https://facebook.com/ShopBloomie.pk" target="_blank">Facebook</a>
+          <a href="https://wa.me/923000000000" target="_blank">WhatsApp</a>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <div class="container">© 2024 ShopBloomie.pk. All rights reserved.</div>
+    </div>
+  </footer>
+
+  <script src="js/app.js"></script>
+</body>
+</html>
