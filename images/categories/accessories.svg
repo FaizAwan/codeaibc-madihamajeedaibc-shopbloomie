@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="200" height="200" viewBox="0 0 200 200">
+  <circle cx="100" cy="100" r="90" fill="#fff" stroke="#e1bee7" stroke-width="3" />
+  <path d="M70 80 Q100 60 130 80 Q140 100 130 120 Q100 140 70 120 Q60 100 70 80" fill="#f48fb1" />
+  <path d="M100 60 L100 140" fill="none" stroke="#e1bee7" stroke-width="3" stroke-linecap="round" />
+  <circle cx="85" cy="95" r="4" fill="#fff" />
+  <circle cx="115" cy="95" r="4" fill="#fff" />
+  <circle cx="85" cy="125" r="4" fill="#fff" />
+  <circle cx="115" cy="125" r="4" fill="#fff" />
+  <text x="100" y="165" font-family="'Dancing Script', cursive" font-size="16" fill="#4a148c" text-anchor="middle">Accessories</text>
+</svg>

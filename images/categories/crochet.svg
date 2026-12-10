@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="200" height="200" viewBox="0 0 200 200">
+  <circle cx="100" cy="100" r="90" fill="#fff" stroke="#e1bee7" stroke-width="3" />
+  <circle cx="100" cy="90" r="25" fill="#f48fb1" />
+  <circle cx="85" cy="85" r="18" fill="#e1bee7" />
+  <circle cx="115" cy="95" r="15" fill="#fff" />
+  <circle cx="115" cy="95" r="6" fill="#ffab91" />
+  <path d="M75 75 Q100 60 125 75" fill="none" stroke="#ce93d8" stroke-width="2" />
+  <line x1="100" y1="100" x2="100" y2="130" stroke="#8bc34a" stroke-width="4" stroke-linecap="round" />
+  <path d="M70 110 Q90 130 70 140" fill="#aed581" />
+  <path d="M130 110 Q110 130 130 140" fill="#aed581" />
+  <text x="100" y="170" font-family="'Dancing Script', cursive" font-size="16" fill="#4a148c" text-anchor="middle">Crochet</text>
+</svg>
