@@ -1,120 +1,200 @@
-/* ShopBloomies.pk - product image helper
-   Provides an aesthetic illustrated image for every category and product,
-   supports admin-uploaded photos, and fills any <img> marked with
-   data-product="ID" or data-category="NAME". Does not change styling. */
+/*
+ * ShopBloomies product image helper.
+ * Standalone: does NOT modify js/app.js or any existing page script.
+ * Pages opt in by adding data-product="<id>" or data-category="<name>" to <img> tags.
+ * Uploaded admin photos (product.image) take priority over placeholder art.
+ */
 (function () {
   "use strict";
 
-  // Pastel palettes per category so every category looks distinct.
-  var PALETTES = {
-    "Handmade Keychains":      { bg: "#F8DDE8", accent: "#D98EAD", ink: "#7A4B66", icon: "key" },
-    "Crochet Keychains":       { bg: "#FBE7EF", accent: "#E7A6C2", ink: "#7A4B66", icon: "yarn" },
-    "Resin Keychains":         { bg: "#E8DDF8", accent: "#B9A3E3", ink: "#4E3C7A", icon: "gem" },
-    "Customized Bouquets":     { bg: "#F4C6D7", accent: "#D98EAD", ink: "#6B3B57", icon: "bouquet" },
-    "Money Bouquets":          { bg: "#F1F3E4", accent: "#B7C79A", ink: "#4D5B37", icon: "bill" },
-    "Flower Bouquets":         { bg: "#FFF0F5", accent: "#F28CB1", ink: "#7A3E5C", icon: "flower" },
-    "Crochet Flowers":         { bg: "#FFF4E9", accent: "#F3B89A", ink: "#7A4B3A", icon: "petal" },
-    "Chocolate Bouquets":      { bg: "#F5E6DF", accent: "#B97A62", ink: "#5C3B2F", icon: "choco" },
-    "Birthday Gifts":          { bg: "#E3F0FB", accent: "#8EB8E0", ink: "#3D5C7A", icon: "cake" },
-    "Anniversary Gifts":       { bg: "#FBE3E3", accent: "#E08C8C", ink: "#7A3B3B", icon: "heart" },
-    "Customized Hampers":      { bg: "#EAF4E6", accent: "#9CC69A", ink: "#3F6A3C", icon: "box" },
-    "Gift Boxes":              { bg: "#F3E8FA", accent: "#C7A3DE", ink: "#5C3D7A", icon: "box" },
-    "Cute Accessories":        { bg: "#FDF1F6", accent: "#E9A1C1", ink: "#7A4B66", icon: "sparkle" },
-    "Personalized Mugs":       { bg: "#E9F1FA", accent: "#9DB9D9", ink: "#3D5470", icon: "mug" },
-    "Couple Gifts":            { bg: "#FFE9EE", accent: "#E47C9E", ink: "#7A3B57", icon: "hearts" },
-    "Friendship Gifts":        { bg: "#FFF6DF", accent: "#E8C27A", ink: "#7A5E2A", icon: "star" },
-    "Mini Surprise Gifts":     { bg: "#F0E9FB", accent: "#A98FD6", ink: "#4E3C7A", icon: "gift" },
-    "Custom Gift Bundles":     { bg: "#FBEFF5", accent: "#D98EAD", ink: "#6B3B57", icon: "bundle" }
-  };
-  var DEFAULT_PALETTE = { bg: "#FFF9F5", accent: "#D98EAD", ink: "#493B43", icon: "flower" };
+  var CATEGORY_KEYS = [
+    "Handmade Keychains",
+    "Crochet Keychains",
+    "Resin Keychains",
+    "Customized Bouquets",
+    "Money Bouquets",
+    "Flower Bouquets",
+    "Crochet Flowers",
+    "Chocolate Bouquets",
+    "Birthday Gift Hampers",
+    "Anniversary Gifts",
+    "Customized Gift Boxes",
+    "Cute Accessories",
+    "Personalized Mugs",
+    "Couple Gifts",
+    "Friendship Gifts",
+    "Mini Surprise Gifts",
+    "Custom Gift Bundles"
+  ];
 
-  // Simple decorative motifs drawn in SVG (no external files needed).
-  var ICONS = {
-    key: '<circle cx="0" cy="-30" r="14" fill="none" stroke="{a}" stroke-width="6"/><rect x="-4" y="-16" width="8" height="54" rx="4" fill="{a}"/><rect x="4" y="22" width="16" height="7" rx="3" fill="{a}"/><rect x="4" y="32" width="12" height="7" rx="3" fill="{a}"/>',
-    yarn: '<circle cx="0" cy="0" r="34" fill="{a}" opacity=".35"/><path d="M-30 -10 Q0 -40 30 -10 T-30 20" fill="none" stroke="{a}" stroke-width="5"/><path d="M-26 8 Q0 -22 26 8 T-26 30" fill="none" stroke="{a}" stroke-width="5"/>',
-    gem: '<polygon points="0,-34 30,-10 18,30 -18,30 -30,-10" fill="{a}" opacity=".8"/><polygon points="0,-34 -12,-10 0,30 12,-10" fill="#fff" opacity=".45"/>',
-    bouquet: '<circle cx="-18" cy="-12" r="14" fill="{a}"/><circle cx="18" cy="-12" r="14" fill="{a}"/><circle cx="0" cy="-26" r="14" fill="{a}" opacity=".8"/><path d="M0 0 L0 36" stroke="{ink}" stroke-width="4"/><path d="M0 22 Q-14 14 -16 28 Q-4 30 0 22" fill="{ink}" opacity=".6"/>',
-    bill: '<rect x="-34" y="-18" width="68" height="36" rx="6" fill="{a}" opacity=".6"/><circle cx="0" cy="0" r="10" fill="none" stroke="#fff" stroke-width="4"/><circle cx="-24" cy="0" r="3" fill="#fff"/><circle cx="24" cy="0" r="3" fill="#fff"/>',
-    flower: '<g>' + [0,72,144,216,288].map(function (r) { return '<ellipse cx="0" cy="-16" rx="12" ry="18" fill="{a}" transform="rotate(' + r + ')"/>'; }).join('') + '</g><circle r="8" fill="#fff"/>',
-    petal: '<g>' + [0,60,120,180,240,300].map(function (r) { return '<ellipse cx="0" cy="-14" rx="9" ry="16" fill="{a}" transform="rotate(' + r + ')"/>'; }).join('') + '</g><circle r="6" fill="{ink}"/>',
-    choco: '<rect x="-28" y="-20" width="56" height="40" rx="6" fill="{a}"/><path d="M-28 0 H28 M-10 -20 V20 M10 -20 V20" stroke="#fff" stroke-width="2" opacity=".6"/>',
-    cake: '<rect x="-26" y="-4" width="52" height="30" rx="4" fill="{a}"/><rect x="-26" y="-12" width="52" height="10" rx="4" fill="#fff" opacity=".8"/><path d="M-4 -12 V-24" stroke="{ink}" stroke-width="3"/><circle cx="-4" cy="-28" r="4" fill="#F2C94C"/>',
-    heart: '<path d="M0 22 C-40 -6 -18 -34 0 -14 C18 -34 40 -6 0 22Z" fill="{a}"/>',
-    box: '<rect x="-30" y="-18" width="60" height="42" rx="4" fill="{a}"/><rect x="-4" y="-18" width="8" height="42" fill="#fff" opacity=".7"/><path d="M-30 -18 Q-12 -34 0 -18 Q12 -34 30 -18" fill="none" stroke="{ink}" stroke-width="3"/>',
-    sparkle: '<path d="M0 -30 L6 -6 L30 0 L6 6 L0 30 L-6 6 L-30 0 L-6 -6Z" fill="{a}"/><circle cx="26" cy="-22" r="4" fill="{a}"/>',
-    mug: '<rect x="-24" y="-22" width="40" height="44" rx="6" fill="{a}"/><path d="M16 -10 Q34 -10 34 6 Q34 20 16 16" fill="none" stroke="{a}" stroke-width="6"/>',
-    hearts: '<path d="M-14 0 C-34 -16 -20 -34 -14 -22 C-8 -34 6 -16 -14 0Z" fill="{a}"/><path d="M14 10 C-6 -6 8 -24 14 -12 C20 -24 34 -6 14 10Z" fill="{ink}" opacity=".5"/>',
-    star: '<polygon points="0,-30 8,-10 30,-10 12,4 18,26 0,14 -18,26 -12,4 -30,-10 -8,-10" fill="{a}"/>',
-    gift: '<rect x="-26" y="-6" width="52" height="34" rx="4" fill="{a}"/><rect x="-30" y="-16" width="60" height="12" rx="3" fill="{a}" opacity=".85"/><rect x="-4" y="-16" width="8" height="44" fill="#fff" opacity=".7"/>',
-    bundle: '<rect x="-30" y="-14" width="26" height="30" rx="4" fill="{a}"/><rect x="-2" y="-22" width="26" height="36" rx="4" fill="{ink}" opacity=".5"/><rect x="-16" y="4" width="26" height="22" rx="4" fill="{a}" opacity=".8"/>'
+  var PALETTES = {
+    "Handmade Keychains": ["#F8DDE8", "#D98EAD"],
+    "Crochet Keychains": ["#FDEBF2", "#E8A9C4"],
+    "Resin Keychains": ["#E8DDF8", "#B79BD9"],
+    "Customized Bouquets": ["#FFF9F5", "#F4C6D7"],
+    "Money Bouquets": ["#EFF6EC", "#A9CFA0"],
+    "Flower Bouquets": ["#F8DDE8", "#E58FB0"],
+    "Crochet Flowers": ["#FFF0F6", "#D98EAD"],
+    "Chocolate Bouquets": ["#F3E6DC", "#B07A5A"],
+    "Birthday Gift Hampers": ["#FFF2D9", "#F0B6A0"],
+    "Anniversary Gifts": ["#F3E7F5", "#C48AB8"],
+    "Customized Gift Boxes": ["#E6F0FA", "#9CB8D9"],
+    "Cute Accessories": ["#FDF1F6", "#E9A6C6"],
+    "Personalized Mugs": ["#F0F4FA", "#8FA9C9"],
+    "Couple Gifts": ["#FBE9EE", "#D7798F"],
+    "Friendship Gifts": ["#EEF7F2", "#89B89D"],
+    "Mini Surprise Gifts": ["#F7EEFB", "#B28AD1"],
+    "Custom Gift Bundles": ["#FFF9F5", "#E0A3B8"]
   };
+
+  var FALLBACK_PALETTE = ["#FFF9F5", "#D98EAD"];
+  var warnedCategories = {};
 
   function esc(s) {
-    return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) {
-      return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
-    });
+    return String(s == null ? "" : s)
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;");
   }
 
-  // Build an SVG data URI for a category (unique per category, consistent 4:5 ratio).
+  function paletteFor(category) {
+    if (PALETTES[category]) return PALETTES[category];
+    if (!warnedCategories[category]) {
+      warnedCategories[category] = true;
+      console.warn("[ShopBloomies] No image palette for category: " + category + ". Using fallback.");
+    }
+    return FALLBACK_PALETTE;
+  }
+
+  // Soft pastel placeholder card with a simple floral/ribbon motif. Not a photograph.
   function categoryImage(category) {
-    var p = PALETTES[category] || DEFAULT_PALETTE;
-    var icon = ICONS[p.icon] || ICONS.flower;
-    var body = icon.split("{a}").join(p.accent).split("{ink}").join(p.ink);
+    var p = paletteFor(category);
+    var label = esc(category || "ShopBloomies");
     var svg =
-      '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 500">' +
+      '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600">' +
       '<defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1">' +
-      '<stop offset="0" stop-color="#FFF9F5"/><stop offset="1" stop-color="' + p.bg + '"/></linearGradient></defs>' +
-      '<rect width="400" height="500" fill="url(#g)"/>' +
-      '<circle cx="70" cy="80" r="90" fill="' + p.accent + '" opacity=".12"/>' +
-      '<circle cx="340" cy="420" r="120" fill="' + p.accent + '" opacity=".12"/>' +
-      '<g transform="translate(200 230) scale(3.2)">' + body + '</g>' +
-      '<text x="200" y="440" text-anchor="middle" font-family="Georgia, serif" font-size="22" fill="' + p.ink + '">' + esc(category) + '</text>' +
-      '<text x="200" y="466" text-anchor="middle" font-family="Georgia, serif" font-size="14" letter-spacing="3" fill="' + p.ink + '" opacity=".7">SHOPBLOOMIES.PK</text>' +
-      '</svg>';
+      '<stop offset="0" stop-color="' + p[0] + '"/><stop offset="1" stop-color="' + p[1] + '"/>' +
+      "</linearGradient></defs>" +
+      '<rect width="800" height="600" fill="url(#g)"/>' +
+      '<g fill="#FFF9F5" opacity=".55">' +
+      '<circle cx="120" cy="110" r="46"/><circle cx="680" cy="470" r="60"/><circle cx="640" cy="120" r="26"/>' +
+      "</g>" +
+      '<g fill="none" stroke="#FFF9F5" stroke-width="6" stroke-linecap="round" opacity=".8">' +
+      '<path d="M380 300 C 300 220, 260 330, 380 360 C 500 330, 460 220, 380 300 Z"/>' +
+      '<path d="M380 300 L 380 430"/></g>' +
+      '<text x="400" y="495" text-anchor="middle" font-family="Georgia,serif" font-size="34" fill="#493B43">' + label + "</text>" +
+      "</svg>";
     return "data:image/svg+xml;charset=utf-8," + encodeURIComponent(svg);
   }
 
-  // Resolve the image for a product: admin upload first, then category art.
-  function productImage(product) {
-    if (!product) return categoryImage("");
-    if (product.image && typeof product.image === "string") return product.image;
-    if (Array.isArray(product.images) && product.images.length && product.images[0]) return product.images[0];
-    return categoryImage(product.category);
-  }
-
   function getProducts() {
-    try {
-      if (window.Store && typeof window.Store.getProducts === "function") return window.Store.getProducts() || [];
-    } catch (e) { /* ignore */ }
-    return [];
+    if (window.Store && typeof window.Store.getProducts === "function") {
+      return window.Store.getProducts() || [];
+    }
+    return null;
   }
 
-  // Fill every <img data-product="ID"> and <img data-category="NAME">.
+  function productImage(product) {
+    if (product && product.image) return product.image;
+    return categoryImage(product && product.category);
+  }
+
+  function findProduct(products, id) {
+    for (var i = 0; i < products.length; i++) {
+      if (String(products[i].id) === String(id)) return products[i];
+    }
+    return null;
+  }
+
   function fill(root) {
     root = root || document;
+    var imgs = root.querySelectorAll("img[data-product], img[data-category]");
+    if (!imgs.length) return;
+
     var products = getProducts();
-    root.querySelectorAll("img[data-product]").forEach(function (img) {
-      var id = img.getAttribute("data-product");
-      var prod = products.find(function (p) { return String(p.id) === String(id); });
-      img.src = productImage(prod || { category: img.getAttribute("data-category") });
-      img.alt = (prod && prod.name) ? prod.name : "ShopBloomies product";
-      img.loading = "lazy";
-      img.decoding = "async";
+    if (products === null && root.querySelector("img[data-product]")) {
+      console.warn("[ShopBloomies] window.Store is missing; product images cannot be matched. Is js/store.js loaded?");
+    }
+
+    imgs.forEach(function (img) {
+      if (img.dataset.pimgFilled === "1") return;
+      var src = null;
+      var productId = img.getAttribute("data-product");
+      var category = img.getAttribute("data-category");
+
+      if (productId && products) {
+        var product = findProduct(products, productId);
+        if (product) {
+          src = productImage(product);
+          if (!img.alt && product.name) img.alt = product.name;
+        } else {
+          console.warn("[ShopBloomies] Unknown product id: " + productId);
+        }
+      } else if (category) {
+        src = categoryImage(category);
+      }
+
+      if (src) {
+        img.classList.add("product-img");
+        img.src = src;
+        img.dataset.pimgFilled = "1";
+      }
     });
-    root.querySelectorAll("img[data-category]:not([data-product])").forEach(function (img) {
-      img.src = categoryImage(img.getAttribute("data-category"));
-      img.alt = img.getAttribute("data-category");
-      img.loading = "lazy";
-      img.decoding = "async";
+  }
+
+  function injectStyle() {
+    if (document.getElementById("product-img-style")) return;
+    var style = document.createElement("style");
+    style.id = "product-img-style";
+    style.textContent = "img.product-img{object-fit:cover;width:100%;height:100%;display:block;}";
+    document.head.appendChild(style);
+  }
+
+  function observe() {
+    if (!("MutationObserver" in window)) return;
+    var observer = new MutationObserver(function (mutations) {
+      var needs = false;
+      mutations.forEach(function (m) {
+        m.addedNodes.forEach(function (n) {
+          if (n.nodeType === 1) needs = true;
+        });
+      });
+      if (needs) fill(document);
     });
+    observer.observe(document.body, { childList: true, subtree: true });
+  }
+
+  function start() {
+    injectStyle();
+    fill(document);
+    observe();
+  }
+
+  // Wait for Store to exist (retry on load) rather than failing silently.
+  function whenReady() {
+    if (window.Store) {
+      start();
+    } else {
+      window.addEventListener("load", function () {
+        if (!window.Store) {
+          console.warn("[ShopBloomies] window.Store not found after load. Product images will not be matched.");
+        }
+        start();
+      });
+    }
   }
 
   window.ProductImages = {
+    fill: fill,
     categoryImage: categoryImage,
     productImage: productImage,
-    fill: fill,
-    categories: Object.keys(PALETTES)
+    CATEGORY_KEYS: CATEGORY_KEYS
   };
 
-  document.addEventListener("DOMContentLoaded", function () { fill(document); });
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", whenReady);
+  } else {
+    whenReady();
+  }
 })();
