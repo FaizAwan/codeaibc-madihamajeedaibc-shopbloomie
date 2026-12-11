@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Admin Login · ShopBloomies.pk</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Pacifico&family=Quicksand:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../css/style.css" />
+</head>
+<body class="admin-body">
+  <main class="center-page">
+    <form id="adminLogin" class="card auth-wrap form-stack">
+      <h1 class="script">Admin Login 🌸</h1>
+      <p class="muted small">Demo — Super Admin: <code>superadmin@shopbloomies.pk</code> / <code>Super@123</code><br/>Staff: <code>admin@shopbloomies.pk</code> / <code>Admin@123</code></p>
+      <label>Email<input type="email" name="email" required /></label>
+      <label>Password<input type="password" name="password" required /></label>
+      <button class="btn btn-primary full-btn" type="submit">Sign in</button>
+      <p class="msg" id="loginMsg"></p>
+    </form>
+  </main>
+  <div class="toast" id="toast"></div>
+  <script src="../js/store.js"></script>
+  <script src="../js/app.js"></script>
+  <script src="js/admin-login.js"></script>
+</body>
+</html>

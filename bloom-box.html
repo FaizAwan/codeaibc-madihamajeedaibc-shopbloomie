@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Create Your Bloom Box · ShopBloomies.pk</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Pacifico&family=Quicksand:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav-row">
+      <a href="index.html" class="logo">ShopBloomies<span>.pk</span></a>
+      <nav class="main-nav"><a href="index.html">Home</a><a href="shop.html">Shop All</a><a href="bloom-box.html" class="active">Bloom Box 🎀</a></nav>
+      <div class="nav-actions"><a href="cart.html" class="icon-btn">🛍 <span class="badge" data-cart-count>0</span></a></div>
+    </div>
+  </header>
+
+  <main class="container section">
+    <div class="section-head"><h1 class="script">Create Your Bloom Box 🎀</h1><p>Design a gift only you could think of</p></div>
+    <div class="builder">
+      <div class="builder-options card">
+        <h3>1. Choose a box</h3>
+        <div class="opt-grid" id="boxOpts"></div>
+        <h3>2. Add keychains</h3>
+        <div class="opt-grid" id="keyOpts"></div>
+        <h3>3. Add flowers & chocolates</h3>
+        <div class="opt-grid" id="extraOpts"></div>
+        <h3>4. Wrapping & ribbon</h3>
+        <div class="opt-row">
+          <label>Wrapping paper
+            <select id="paperSel"></select>
+          </label>
+          <label>Ribbon color
+            <select id="ribbonSel"></select>
+          </label>
+        </div>
+        <h3>5. Personalize</h3>
+        <label class="full">Name to print<input id="bbName" maxlength="20" placeholder="e.g. Sara" /></label>
+        <label class="full">Note card message<textarea id="bbNote" rows="3" maxlength="200" placeholder="Write something sweet…"></textarea></label>
+      </div>
+
+      <aside class="card preview-card">
+        <h3 class="script">Live Preview</h3>
+        <div class="box-preview" id="preview">
+          <div class="preview-box" id="previewBox">🎁</div>
+          <div class="preview-items" id="previewItems"></div>
+          <p class="preview-name" id="previewName"></p>
+        </div>
+        <ul class="bb-list" id="bbList"></ul>
+        <div class="bb-total"><span>Total</span><strong id="bbTotal">Rs. 0</strong></div>
+        <button class="btn btn-primary full-btn" id="bbAdd">Add Bloom Box to Cart 🌸</button>
+        <p class="msg" id="bbMsg"></p>
+      </aside>
+    </div>
+  </main>
+
+  <div class="toast" id="toast"></div>
+  <script src="js/store.js"></script>
+  <script src="js/app.js"></script>
+  <script src="js/bloombox.js"></script>
+</body>
+</html>

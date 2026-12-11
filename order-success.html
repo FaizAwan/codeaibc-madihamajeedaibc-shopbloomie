@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Order Confirmed · ShopBloomies.pk</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Pacifico&family=Quicksand:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav-row"><a href="index.html" class="logo">ShopBloomies<span>.pk</span></a></div>
+  </header>
+  <main class="container section center-page">
+    <div class="card success-card">
+      <div class="big-emoji">🌸</div>
+      <h1 class="script">Thank you, bloomie!</h1>
+      <p>Your order has been placed successfully.</p>
+      <p class="order-id" id="orderId"></p>
+      <p class="muted">Track it anytime with your order ID and phone number.</p>
+      <div class="hero-cta">
+        <a href="track.html" class="btn btn-primary">Track My Order</a>
+        <a href="shop.html" class="btn btn-ghost">Keep Shopping</a>
+      </div>
+    </div>
+  </main>
+  <div class="toast" id="toast"></div>
+  <script src="js/store.js"></script>
+  <script src="js/app.js"></script>
+  <script>
+    const id = new URLSearchParams(location.search).get("id") || "";
+    document.getElementById("orderId").textContent = id ? "Order ID: " + id : "";
+  </script>
+</body>
+</html>

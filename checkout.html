@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Checkout · ShopBloomies.pk</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Pacifico&family=Quicksand:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav-row">
+      <a href="index.html" class="logo">ShopBloomies<span>.pk</span></a>
+      <nav class="main-nav"><a href="index.html">Home</a><a href="shop.html">Shop All</a><a href="cart.html">Cart</a></nav>
+      <div class="nav-actions"><a href="cart.html" class="icon-btn">🛍 <span class="badge" data-cart-count>0</span></a></div>
+    </div>
+  </header>
+
+  <main class="container section">
+    <div class="section-head"><h1 class="script">Checkout</h1><p>Guest checkout or sign in to your account</p></div>
+    <div class="checkout-layout">
+      <form id="checkoutForm" class="card form-grid" novalidate>
+        <h3 class="span-2">Contact & Shipping</h3>
+        <label>Full name<input name="name" required /></label>
+        <label>Email<input name="email" type="email" required /></label>
+        <label>Phone (Pakistan)<input name="phone" placeholder="03XXXXXXXXX" required /></label>
+        <label>City
+          <select name="city" id="citySelect" required></select>
+        </label>
+        <label class="span-2">Address<input name="address" required /></label>
+        <label class="span-2">Special gift message (optional)<textarea name="giftMsg" rows="2"></textarea></label>
+        <label class="check span-2"><input type="checkbox" name="wrap" /> Add gift wrapping (+ Rs. 150)</label>
+
+        <h3 class="span-2">Payment Method</h3>
+        <div class="pay-options span-2">
+          <label class="pay"><input type="radio" name="pay" value="cod" checked /> Cash on Delivery</label>
+          <label class="pay"><input type="radio" name="pay" value="jazzcash" /> JazzCash</label>
+          <label class="pay"><input type="radio" name="pay" value="easypaisa" /> Easypaisa</label>
+          <label class="pay"><input type="radio" name="pay" value="bank" /> Bank Transfer</label>
+        </div>
+        <label class="span-2 hidden" id="refWrap">Transaction / reference ID
+          <input name="ref" placeholder="e.g. TID from your payment app" />
+        </label>
+        <p class="span-2 muted small" id="payNote"></p>
+
+        <p class="msg span-2" id="formMsg"></p>
+        <button class="btn btn-primary span-2" type="submit">Place Order 🌸</button>
+      </form>
+      <aside class="summary card" id="summary"></aside>
+    </div>
+  </main>
+
+  <div class="toast" id="toast"></div>
+  <script src="js/store.js"></script>
+  <script src="js/app.js"></script>
+  <script src="js/checkout.js"></script>
+</body>
+</html>
